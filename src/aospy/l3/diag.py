@@ -140,6 +140,9 @@ def cmd_match(lists, adj, cache, a, b, ronde=None):
         f"  combat    {m.combat:+.1f}  (attrition {m.att_a.index:.0%} contre {m.att_b.index:.0%} ; "
         f"charge ~{m.att_a.charge_share:.0%} / ~{m.att_b.charge_share:.0%})"
     )
+    if m.flank_a or m.flank_b:
+        print(f"            flanc pris avec toute l'armée : {m.flank_a:.0%} / {m.flank_b:.0%} "
+              f"(écrans {mx.screens(B)} / {mx.screens(A)})")
     print(
         f"  scénario  {m.board:+.1f}  (contrôle {A.control}/{B.control}, unités {A.n_units}/{B.n_units}, "
         f"mobilité {A.mob:+.2f}/{B.mob:+.2f})"

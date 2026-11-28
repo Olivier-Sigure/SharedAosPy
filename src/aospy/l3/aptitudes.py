@@ -66,7 +66,7 @@ RULES: list[tuple[str, float, re.Pattern]] = [
         ("buff", 1.0, r"\bstrike-first\b"),
         ("buff", 1.0, r"has crit \(|have crit \("),
         # Débuffs
-        ("débuff", 1.5, r"subtract 1 from (?:hit|wound) rolls for (?:combat |shooting )?attacks made by"),
+        ("débuff", 1.5, r"subtract 1 from (?:hit|wound) rolls for (?:(?:combat |shooting )?attacks made by|the target's attacks)"),
         ("débuff", 1.0, r"\bstrike-last\b"),
         ("débuff", 1.0, r"subtract \d+ from (?:charge|run) rolls|subtract 1 from save rolls|subtract 1 from the rend"),
         ("débuff", 1.0, r"cannot use commands|cannot be picked to use|cannot use (?:fight|shoot|move) abilities"),
@@ -216,8 +216,11 @@ def classify(ab: Ability) -> list[tuple[str, float]]:
             continue
         if fam == "débuff" and not enemy.search(ab.text):
             continue
-        # Une pénalité que l'unité s'inflige elle-même n'est pas un débuff adverse.
-        if fam == "débuff" and not enemy.search(eff):
+        # Une pénalité que l'unité s'inflige elle-même n'est pas un débuff adverse — sauf si l'Annonce désigne une
+        # cible ennemie et que l'effet porte sur « the target » (Shock and Gore, Chilling Onslaught, 2026-11-27).
+        decl = ab.text[: len(ab.text) - len(eff)]
+        on_enemy_target = enemy.search(decl) and ("la cible" if fr else "the target") in eff
+        if fam == "débuff" and not enemy.search(eff) and not on_enemy_target:
             continue
         out[fam] = weight * _frequency(ab.condition)
     return list(out.items())
@@ -472,8 +475,8 @@ def _level(keywords, kind: str) -> int:
     return lv
 
 
-def profile(lib: Library, al, header: list[str], options: list[str]) -> Profile:
-    """Profil d'aptitudes d'une `ArmyList` (voir l3_matchups).
+def profile(lib: Library, al, header: list[str], options: list[str], dead: frozenset[str] = frozenset()) -> Profile:
+    """Profil d'aptitudes d'une `ArmyList` (voir l3_matchups) ; `dead` : noms des aptitudes mortes (couche 4), ignorées.
 
     Si l'aide de jeu split-simple de la liste existe (`aospy l3 export-lists --pdf`), elle fait foi :
     les aptitudes Wahapedia ne sont gardées que si elles y figurent, et ses aptitudes sans
@@ -486,7 +489,9 @@ def profile(lib: Library, al, header: list[str], options: list[str]) -> Profile:
     # Lue en français : aptitude de l'aide dont le nom anglais (traduit ou non) est absent de
     # Wahapedia — battletome plus récent que l'export Wahapedia, contenu Aqshy...
     fr_entries = [a for a in aid[1] if a["en"] not in english] if aid else []
-    keep = (lambda ab: ab.lang == "fr" or _norm(ab.name) in aid[0]) if aid else (lambda ab: True)
+    keep0 = (lambda ab: ab.lang == "fr" or _norm(ab.name) in aid[0]) if aid else (lambda ab: True)
+    dead_n = {_norm(n) for n in dead}
+    keep = lambda ab: keep0(ab) and _norm(ab.name) not in dead_n  # noqa: E731
     pts = al.points or 1
     by_unit: dict[str, list[Ability]] = defaultdict(list)
     loose_fr: list[Ability] = []
@@ -513,7 +518,9 @@ def profile(lib: Library, al, header: list[str], options: list[str]) -> Profile:
         pr.wizard_levels += _level(e.unit.keywords, "WIZARD")
         pr.priest_levels += _level(e.unit.keywords, "PRIEST")
         seen = set()
-        for ab in list(filter(keep, lib.unit_abilities(e.unit.name))) + by_unit.get(e.unit.name, []):
+        for ab in list(filter(keep, lib.unit_abilities(e.unit.name))) + [
+            x for x in by_unit.get(e.unit.name, []) if _norm(x.name) not in dead_n
+        ]:
             if (ab.name, ab.lang) not in seen:
                 seen.add((ab.name, ab.lang))
                 unit_abs.append((e, ab))
@@ -526,8 +533,8 @@ def profile(lib: Library, al, header: list[str], options: list[str]) -> Profile:
     list_abs = list(filter(keep, lib.list_abilities(al.faction, header, options)))
     if aid:
         have = {_norm(a.name) for a in list_abs} | {_norm(ab.name) for _, ab in unit_abs}
-        list_abs += lib.extra_from_aid(al.faction, aid[0], have)
-    list_abs += loose_fr
+        list_abs += [ab for ab in lib.extra_from_aid(al.faction, aid[0], have) if _norm(ab.name) not in dead_n]
+    list_abs += [ab for ab in loose_fr if _norm(ab.name) not in dead_n]
     for ab in list_abs:
         # Trait de bataille : toute l'armée, il pèse double. Formation, domaine, amélioration : 1.
         mult = 2.0 if ab.source == "trait de bataille" or "traits de bataille" in ab.keywords.lower() else 1.0

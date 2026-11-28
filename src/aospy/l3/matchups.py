@@ -6,7 +6,8 @@ texte explicatif chiffré pour pouvoir le discuter.
 
 Le score combine (détail dans `method_body`) :
   * le combat (±6) : indice d'attrition du moteur (dégâts attendus unité par unité, toutes
-    cibles de l'armée adverse, pondérées par leur coût) ;
+    cibles de l'armée adverse, pondérées par leur coût), multiplié par les buffs et protections de la
+    couche 4 ;
   * le jeu de scénario (±7) : contrôle, nombre d'unités et mobilité ;
   * les aptitudes et le plan de jeu (±7,6) : textes Wahapedia lus par `l3/aptitudes.py`, plus
     une note de plan par liste (`Données/combos/<équipe>.json`, clé `note_plan`) ;
@@ -277,6 +278,10 @@ class ArmyList:
     mob: float = 0.0  # indice de mobilité (z-score sur les 54 listes)
     apt: float = 0.0  # indice d'aptitudes (z-score sur les 54 listes)
     plan: int = 2  # note de plan de jeu (0-3), combos/<équipe>.json
+    #: Trophy Rack (Ogor Mawtribes) : libellés des entrées qui reçoivent l'Anti-X (+1 Perforation) ; trophée choisi
+    #: par liste adverse (`trophy_rend`)
+    trophy_holders: set[str] = field(default_factory=set)
+    trophy_pick: dict[str, str] = field(default_factory=dict)
 
     @property
     def points(self) -> int:
@@ -362,6 +367,33 @@ def _apply_pack_hunters(al: "ArmyList") -> None:
             )
 
 
+#: Trophy Rack : « melee weapons used by other friendly OGOR MAWTRIBES units have the corresponding weapon ability
+#: while they are wholly within 6" » — Anti-MONSTER / Anti-WAR MACHINE / Anti-CAVALRY (+1 Rend), un trophée pour la
+#: bataille. Hypothèse : les receveurs jouent groupés autour du porteur (charge en bulle de Kragnos), comptés pleins.
+TROPHIES = ("MONSTER", "WAR MACHINE", "CAVALRY")
+
+
+def _apply_trophy_rack(al: "ArmyList") -> None:
+    bearers = {h.removeprefix("bearer:") for h in al.trophy_holders}
+    al.trophy_holders = (
+        {e.label for e in al.entries if "OGOR MAWTRIBES" in e.unit.keywords and e.label not in bearers}
+        if bearers
+        else set()
+    )
+
+
+def trophy_rend(ea: "Entry", a: "ArmyList", eb: "Entry", b: "ArmyList") -> int:
+    """+1 Perforation en mêlée si `ea` reçoit le Trophy Rack et que `eb` porte le mot-clé du trophée choisi
+    contre `b` (celui qui couvre le plus de points adverses)."""
+    if ea.label not in a.trophy_holders:
+        return 0
+    kw = a.trophy_pick.get(b.player)
+    if kw is None:
+        kw = max(TROPHIES, key=lambda k: sum(e.points for e in b.entries if k in e.unit.keywords))
+        a.trophy_pick[b.player] = kw
+    return 1 if kw in eb.unit.keywords else 0
+
+
 def _norm(s: str) -> str:
     # apostrophe typographique AVANT la translittération ASCII, qui la supprimait : « Be’lakor » (base) donnait
     # « belakor » et « Be'lakor » (PDF des listes) « be lakor » — Be'lakor absent du diag (2026-11-25)
@@ -409,6 +441,8 @@ def build_lists(con) -> dict[str, ArmyList]:
                 last.reinforced, last.models = True, last.unit.models * 2
                 last.label += " R"
                 continue
+            if last and ln.startswith("•") and ln.lstrip("•~ ").strip() == "Trophy Rack":
+                al.trophy_holders.add("bearer:" + last.label)
             if last and ln.startswith("•"):
                 wg = WARGEAR_MOVE.get((last.unit.name, re.sub(r"^\d+x\s*", "", ln.lstrip("•~ ").strip())))
                 if wg:
@@ -462,6 +496,7 @@ def build_lists(con) -> dict[str, ArmyList]:
             e.damage_cap = BT_RULES.get(player, {}).get("damage_cap", {}).get(e.label)
         _apply_blood_drenched(al)
         _apply_pack_hunters(al)
+        _apply_trophy_rack(al)
         army_direct_abilities(al)
         for e in al.entries:
             e.ignore_first = bool(unit_ability_names(e.unit) & ignore_first_names())
@@ -495,10 +530,9 @@ def _residual(al: ArmyList) -> float:
 def rate_lists(lists: dict[str, ArmyList], con=None) -> None:
     """Calcule pour chaque liste ses indices de mobilité et d'aptitudes, relatifs aux 54 listes.
 
-    Indice d'aptitudes (2026-11-25, couche 4 branchée) : z(z(couche 4) + z(reste)), où couche 4 =
-    ln(dégâts × montée en puissance) + ln(durabilité × montée en puissance × (1 + soins)) de `l3.layer4`, et reste =
-    ce que la couche 4 ne chiffre pas, lu par le compteur regex : Σ√(débuff, objectifs hors score de contrôle) +
-    magie. Le score de contrôle des aptitudes (couche 4) va au pilier scénario (`ArmyList.control_eff`).
+    Indice d'aptitudes (option C, 2026-11-27) : z(reste), reste = ce que la couche 4 ne chiffre pas, lu par le
+    compteur regex : Σ√(débuff, objectifs hors score de contrôle) + magie. Les multiplicateurs de la couche 4 (dégâts
+    × montée en puissance, durabilité × montée en puissance × (1 + soins), `l3.layer4`) vont au combat (`evaluate`). Le score de contrôle des aptitudes (couche 4) va au pilier scénario (`ArmyList.control_eff`).
     Sans liste texte (ou sans `con`), repli sur l'ancien compteur (Σ√ des 5 familles + magie). Racine carrée par famille : la
     5e aura apporte moins que la 1re.
     """
@@ -512,13 +546,14 @@ def rate_lists(lists: dict[str, ArmyList], con=None) -> None:
             if not player.startswith("_") and "note_plan" in data:
                 plans[player] = data["note_plan"]
     for al in lists.values():
-        al.prof = apt.profile(lib, al, al.header, al.options)
+        path = layer4.list_file(txt_dir, al.team, al.player) if con is not None else None
+        al.l4 = layer4.indices(con, path) if path else None
+        # aptitudes mortes selon la couche 4 (domaine sans sorcier/prêtre, aucun receveur) : hors compteur
+        al.prof = apt.profile(lib, al, al.header, al.options, dead=al.l4.dead if al.l4 is not None else frozenset())
         for fam, weight, desc in BT_RULES.get(al.player, {}).get("aptitudes", []):
             al.prof.score[fam] += weight
             al.prof.detail[fam].append(desc)
         al.plan = plans.get(al.player, 2)
-        path = layer4.list_file(txt_dir, al.team, al.player) if con is not None else None
-        al.l4 = layer4.indices(con, path) if path else None
     move = _z({p: al.avg_move for p, al in lists.items()})
     fly = _z({p: al.prof.fly_share for p, al in lists.items()})
     mob = _z({p: al.prof.score["mobilité"] ** 0.5 for p, al in lists.items()})
@@ -529,10 +564,9 @@ def rate_lists(lists: dict[str, ArmyList], con=None) -> None:
         for p, al in lists.items()
     }
     if all(al.l4 is not None for al in lists.values()):
-        l4z = _z({p: al.l4.value for p, al in lists.items()})
-        # soins et score de contrôle : chiffrés par la couche 4 (durabilité, pilier scénario), retirés du compteur
-        restz = _z({p: _residual(al) + magic[p] for p, al in lists.items()})
-        aptz = _z({p: l4z[p] + restz[p] for p in lists})
+        # option C (2026-11-27) : dégâts et durabilité de la couche 4 vont au combat (`evaluate`) ; soins et score de
+        # contrôle aussi (durabilité, pilier scénario). Reste ici ce que le combat ne voit pas : débuffs, objectifs, magie
+        aptz = _z({p: _residual(al) + magic[p] for p, al in lists.items()})
     else:
         missing = sorted(p for p, al in lists.items() if al.l4 is None)
         if con is not None:
@@ -823,8 +857,9 @@ def _profile_sig(unit) -> int:
     return hash(tuple((w.attacks, w.rend, w.abilities) for w in unit.weapons))
 
 
-def _damage(ea: Entry, eb: Entry, charged: bool, cache: dict) -> tuple[float, float, float]:
-    """`unit_damage` de ea sur eb, mis en cache (et plafonné par le Damage max de eb, s'il en a un)."""
+def _damage(ea: Entry, eb: Entry, charged: bool, cache: dict, rend: int = 0) -> tuple[float, float, float]:
+    """`unit_damage` de ea sur eb, mis en cache (et plafonné par le Damage max de eb, s'il en a un) ;
+    `rend` : Perforation ajoutée aux armes de mêlée (Trophy Rack, `trophy_rend`)."""
     key = (
         ea.unit.id,
         ea.models,
@@ -835,9 +870,17 @@ def _damage(ea: Entry, eb: Entry, charged: bool, cache: dict) -> tuple[float, fl
         eb.damage_cap,
         eb.ignore_first,
         charged,
+        rend,
     )
     if key not in cache:
         attacker = ea.unit
+        if rend:
+            attacker = dataclasses.replace(
+                attacker,
+                weapons=[
+                    dataclasses.replace(w, rend=w.rend + rend) if w.kind == "melee" else w for w in attacker.weapons
+                ],
+            )
         if eb.damage_cap:  # ex. Darkflame Pendant : Damage plafonné pour toutes les armes qui le ciblent
             attacker = dataclasses.replace(
                 attacker,
@@ -857,7 +900,8 @@ def _damage(ea: Entry, eb: Entry, charged: bool, cache: dict) -> tuple[float, fl
 def pair_damage(ea: Entry, a: ArmyList, eb: Entry, b: ArmyList, cache: dict) -> tuple[float, float, float, float]:
     """(dégâts, dont tir, dont aptitudes directes, probabilité que ea ait chargé) de ea sur eb,
     pondérés entre « a chargé » et « a été chargé » selon l'écart de mobilité."""
-    out = [_damage(ea, eb, charged, cache) for charged in (True, False)]
+    rend = trophy_rend(ea, a, eb, b)
+    out = [_damage(ea, eb, charged, cache, rend) for charged in (True, False)]
     p = charge_prob(ea, a, eb, b)
     return tuple(p * x + (1 - p) * y for x, y in zip(*out)) + (p,)
 
@@ -980,7 +1024,7 @@ def attrition(a: ArmyList, b: ArmyList, cache: dict) -> Attrition:
             direct_val += contrib * (direct / dmg if dmg else 0.0)
             # 2e combat : l'unité a chargé, ses bonus de charge (ex. Charge (+1 Damage) des
             # Varanguard) valent pour les deux activations -> dégâts « chargé », pas le mélange.
-            c_dmg, c_ranged, c_direct = _damage(ea, eb, True, cache)
+            c_dmg, c_ranged, c_direct = _damage(ea, eb, True, cache, trophy_rend(ea, a, eb, b))
             c_frac = min(c_dmg / max(eb.hp, 1), 1.0)
             m = c_frac * eb.points * (eb.points / total_b) * (1 - (c_ranged + c_direct) / c_dmg) if c_dmg else 0.0
             m_val += m
@@ -1018,11 +1062,114 @@ class Matchup:
     adj: list[tuple[float, str]]
     att_a: Attrition
     att_b: Attrition
+    flank_a: float = 0.0  # P que notre liste prenne un flanc avec toute l'armée (`flank_prob`)
+    flank_b: float = 0.0
+
+
+# --- Concentration sur un flanc (utilisateur, 2026-11-27) ------------------------------------------------------
+# Une liste de charge en bulle (bonus de charge de la liste sur la majorité de ses points, ex. 3D6 de Kragnos)
+# frappe un flanc (FLANK_SHARE des points adverses) avec toute l'armée ; seul ce flanc riposte ce round-là, puis
+# l'adversaire frappe amputé de ce qu'il a perdu. Les écrans (unités ≤ SCREEN_POINTS, ni héros ni manifestation)
+# font gagner des tours : P(flanc disponible) lue dans FLANK_P_BY_SCREENS (valeurs validées par l'utilisateur).
+FLANK_SHARE = 1 / 3
+SCREEN_POINTS = 150
+FLANK_P_BY_SCREENS = (0.8, 0.6, 0.4, 0.4, 0.2)  # 0, 1, 2, 3, 4+ écrans
+BUBBLE_CHARGE_INCHES = 3.0  # allonge de charge de la liste (couche 4) : 3D6 (+3,5"), pas un +1/+2 d'armée
+BUBBLE_SHARE = 0.6  # part des points de la liste qui doit en profiter
+#: rounds effectifs de la partie (rythme 1/3, 1, 1, 1/3, 1/3) ; le round de concentration en est un
+GAME_ROUNDS = 3.0
+
+
+def screens(al: "ArmyList") -> int:
+    return sum(
+        1
+        for e in al.entries
+        if e.points <= SCREEN_POINTS and not {"HERO", "MANIFESTATION"} & set(e.unit.keywords)
+    )
+
+
+def bubble_charger(al: "ArmyList") -> bool:
+    if al.l4 is None or not al.points:
+        return False
+    pts = sum(e.points for e in al.entries if al.l4.charge.get(e.unit.name, 0.0) >= BUBBLE_CHARGE_INCHES)
+    return pts / al.points >= BUBBLE_SHARE
+
+
+#: 2e flanc : la part du dispositif restée libre (la plus excentrée) recharge un flanc frais ; le reste est en mêlée
+#: ou a été tué pendant le tour adverse (utilisateur, 2026-11-27)
+RECHARGE_SHARE = 2 / 3
+#: le 2e flanc = les 3/4 de ce qui reste de l'adversaire (utilisateur, 2026-11-28)
+FLANK2_SHARE = 3 / 4
+#: retour de l'adversaire à son tour, après la charge : part de son armée totale qui revient au contact, selon son
+#: indice de mobilité (z sur les 54 listes) — 1/4 à mobilité ≤ COUNTER_MOB[0], tout ce qui reste à ≥ COUNTER_MOB[1]
+#: (utilisateur, 2026-11-28)
+COUNTER_MIN = 1 / 4
+COUNTER_MOB = (-1.0, 1.0)
+
+
+def counter_share(mob: float, left: float) -> float:
+    """Part de l'armée adverse (totale) qui revient au contact au tour suivant la charge ; `left` = ce qui reste."""
+    t = min(1.0, max(0.0, (mob - COUNTER_MOB[0]) / (COUNTER_MOB[1] - COUNTER_MOB[0])))
+    lo = min(COUNTER_MIN, left)
+    return lo + t * (left - lo)
+
+
+def flank_prob(a: "ArmyList", b: "ArmyList", charge_share: float, used: int = 0) -> float:
+    """P que `a` prenne un flanc de `b` : liste en bulle × flanc disponible (écrans restants, `used` déjà
+    consommés par un flanc précédent) × charge."""
+    if not bubble_charger(a):
+        return 0.0
+    left = max(0, screens(b) - used)
+    return FLANK_P_BY_SCREENS[min(left, len(FLANK_P_BY_SCREENS) - 1)] * charge_share
+
+
+def concentrate(i_us: float, i_them: float, p: float, p2: float = 0.0, mob_them: float = 0.0) -> tuple[float, float]:
+    """Indices d'attrition (part de l'armée adverse retirée par round) avec concentration.
+
+    Round 1 (probabilité `p`) : toute l'armée sur un flanc, nos dégâts plafonnés au flanc, seul le flanc riposte.
+    Round 2 (probabilité `p2` sachant le 1er) : toute l'armée frappe FLANK2_SHARE de ce qui reste de l'adversaire,
+    dégâts plafonnés à ce groupe ; RECHARGE_SHARE de l'armée recharge et frappe avant la riposte, qui ne vient que
+    des survivants de ce groupe. Rounds suivants : l'adversaire frappe amputé de ses pertes. Le round qui suit la charge, seule revient au contact la part de l'adversaire que
+    permet sa mobilité (`counter_share`). Pas de concentration : indices inchangés."""
+    if p <= 0:
+        return i_us, i_them
+    k1 = min(i_us, FLANK_SHARE)
+    pool2 = FLANK2_SHARE * (1 - k1)
+    k2 = min(i_us, pool2)
+    first = min(i_us * RECHARGE_SHARE, pool2)
+    rest = GAME_ROUNDS - 2
+    one_us = (k1 + i_us * (GAME_ROUNDS - 1)) / GAME_ROUNDS
+    back = counter_share(mob_them, 1 - k1)
+    one_them = (i_them * FLANK_SHARE + i_them * back + i_them * (1 - k1) * rest) / GAME_ROUNDS
+    two_us = (k1 + k2 + i_us * rest) / GAME_ROUNDS
+    two_them = (i_them * FLANK_SHARE + i_them * max(0.0, back - first) + i_them * (1 - k1 - k2) * rest) / GAME_ROUNDS
+    us = p2 * two_us + (1 - p2) * one_us
+    them = p2 * two_them + (1 - p2) * one_them
+    return p * us + (1 - p) * i_us, p * them + (1 - p) * i_them
+
+
+def l4_off(al: ArmyList) -> float:
+    """Multiplicateur de dégâts de la couche 4 (empilement × montée en puissance), 1 sans liste texte."""
+    return al.l4.off if al.l4 is not None else 1.0
+
+
+def l4_def(al: ArmyList) -> float:
+    """Multiplicateur de durabilité de la couche 4 (empilement × montée en puissance × soins), 1 sans liste texte."""
+    return al.l4.deff if al.l4 is not None else 1.0
 
 
 def evaluate(a: ArmyList, b: ArmyList, adjustments: dict, cache: dict) -> Matchup:
     att_a, att_b = attrition(a, b, cache), attrition(b, a, cache)
-    ratio = (att_a.index + 1e-6) / (att_b.index + 1e-6)
+    # Option C (utilisateur, 2026-11-27) : les buffs et protections de la couche 4 (empilement × montée en puissance,
+    # soins) multiplient nos dégâts et divisent ceux de l'adversaire, dans le combat — plus dans l'indice d'aptitudes.
+    ia = att_a.index * l4_off(a) / l4_def(b)
+    ib = att_b.index * l4_off(b) / l4_def(a)
+    pa = flank_prob(a, b, att_a.charge_share)
+    pb = flank_prob(b, a, att_b.charge_share)
+    # 2e flanc : un écran de plus a pu servir au 1er
+    ia, ib = concentrate(ia, ib, pa, flank_prob(a, b, att_a.charge_share, used=1), b.mob)
+    ib, ia = concentrate(ib, ia, pb, flank_prob(b, a, att_b.charge_share, used=1), a.mob)
+    ratio = (ia + 1e-6) / (ib + 1e-6)
     combat = COMBAT_MAX * math.tanh(math.log(ratio) / 1.0)
     ctrl_ratio = (a.control_eff + 1) / (b.control_eff + 1)
     board = (
@@ -1049,7 +1196,7 @@ def evaluate(a: ArmyList, b: ArmyList, adjustments: dict, cache: dict) -> Matchu
         for item in adjustments.get("matchups", {}).get(key, []):
             adj.append((sign * item["bonus"], item["raison"]))
     total = combat + board + aptitudes + sum(v for v, _ in adj)
-    return Matchup(max(-20, min(20, round(total))), combat, board, aptitudes, adj, att_a, att_b)
+    return Matchup(max(-20, min(20, round(total))), combat, board, aptitudes, adj, att_a, att_b, pa, pb)
 
 
 # --- Profil offensif / défensif d'une liste ---------------------------------------------------
@@ -1369,6 +1516,11 @@ def method_body() -> list[str]:
         "ramenés en points d'armée retirés par round. On compare les deux camps. S'y ajoutent "
         f"**{FURY_ATTACKS:g} attaque(s) par round avec le meilleur profil d'arme** (Explosion de Fureur) et les "
         "**aptitudes à dégâts directs** lues dans les warscrolls Wahapedia (dégâts mortels ; la ward s'applique). "
+        "Les buffs et protections de la liste (couche 4 : empilement « tout en place », montée en puissance, "
+        "soins) multiplient nos dégâts et divisent ceux de l'adversaire. Une liste de charge en bulle (3D6) peut "
+        "prendre un flanc avec toute l'armée (1/3 de l'adversaire, seul ce flanc riposte), puis un 2e (3/4 du "
+        "reste) ; probabilité selon les écrans adverses (unités ≤ 150 pts) et qui charge, retour adverse selon sa "
+        "mobilité (1/4 de l'armée à tout ce qui reste). "
         "Son poids a été réduit (il était de ±10) : il écrasait tout le reste.",
         "- **Jeu de scénario** (jusqu'à ±7) : contrôle total (±2), nombre d'unités (±1) et **mobilité** (±4). "
         "La mobilité combine le mouvement moyen (pondéré par les points), la part de l'armée qui VOLE et les "
@@ -1376,9 +1528,9 @@ def method_body() -> list[str]:
         "mouvements gratuits, course et charge dans le même tour, bonus de course/charge).",
         "- **Aptitudes et plan de jeu** (jusqu'à ±7,6) : un indice d'aptitudes (±4) lu automatiquement dans les "
         "textes Wahapedia de la liste (warscrolls, traits de bataille, formation, domaines choisis, "
-        "améliorations) : soins, protections (ward, −1 pour toucher/blesser, +1 sauvegarde), buffs (+1 "
-        "pour toucher/blesser, perforation, attaques, Frappe en premier), débuffs, objectifs, et magie "
-        "(niveaux de sorcier et de prêtre). Une aptitude d'unité pèse selon la part de l'armée qu'elle "
+        "améliorations), limité à ce que le combat ne chiffre pas : débuffs, objectifs, et magie "
+        "(niveaux de sorcier et de prêtre). Les buffs, protections et soins sont dans le combat. "
+        "Une aptitude d'unité pèse selon la part de l'armée qu'elle "
         "touche (aura : 0,6 ; sinon le poids de l'unité), un trait de bataille double. Plus une **note de "
         "plan de jeu** de 0 à 3 par liste (±1,2 par point d'écart), dans `Données/combos/<équipe>.json` "
         "(`note_plan`, à valider par l'équipe) : cohérence et solidité du plan, nombre de leviers.",

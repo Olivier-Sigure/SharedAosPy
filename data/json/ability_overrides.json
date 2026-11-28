@@ -620,6 +620,11 @@
    ],
    "remove_tags": [],
    "note": "v36 : « Each time you make a casting roll for this unit, add D3 to the roll » non lu par l'analyseur (tournure unique) ; +D3 ≈ +2 au lancement pour le tour, contrepartie : ne peut ni bouger ni être téléporté (moi, 2026-11-23)"
+  },
+  "5670dcecb897": {
+   "name": "GRUB'S UP, MATEYS!",
+   "friendly_target": "OGOR",
+   "note": "v43 : les cibles sont les unités qui ont utilisé Eat 'Em Alive, réservé aux unités OGOR — Kragnos (OGOR MAWTRIBES sans OGOR) n'en fait pas partie (utilisateur, 2026-11-27)"
   }
  }
 }

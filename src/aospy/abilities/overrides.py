@@ -41,6 +41,11 @@ def apply_override(a: AbilityAnalysis, ov: dict) -> AbilityAnalysis:
         if tag not in a.tags:
             a.tags.append(tag)
     a.tags = sorted(t for t in a.tags if t not in set(ov.get("remove_tags", [])))
+    # receveurs : portée et restriction de cible amie (« friendly_target ») quand le texte en dépend d'une autre
+    # règle (Grub's Up : seules les unités OGOR peuvent utiliser Eat 'Em Alive)
+    for fld in ("scope", "friendly_target"):
+        if fld in ov:
+            setattr(a.extraction, fld, ov[fld])
     if ov.get("note"):
         a.score.rationale.append(f"Correction manuelle — {ov['note']}")
     a.overridden = True

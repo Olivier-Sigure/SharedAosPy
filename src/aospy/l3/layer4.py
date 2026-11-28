@@ -10,7 +10,8 @@ Pour chaque liste (export App de `Listes texte/<équipe>/<joueur>.txt`) :
 * **montée en puissance** (`buildup.power_curve`) : la courbe round par round, pondérée par le rythme de partie
   (`timeline.DEFAULT_RHYTHM` : 1/3, 1, 1, 1/3, 1/3), rapportée au round 1 — multiplie l'empilement ;
 * **assaut** (`assault.Threat`) : allonge de charge apportée par la liste à chaque chargeur, en pouces
-  (plus longue charge réussie à 50 % avec ses bonus, moins à sec) ; la relance de l'ordre est commune à tous,
+  (plus longue charge réussie à 50 % avec ses bonus, moins à sec), hors bonus à cible unique 1×/tour d'armée
+  (`assault.Threat.shared`) ; la relance de l'ordre est commune à tous,
   elle n'entre pas. Les charges groupées après téléportation (P(≥ 2)) sont gardées pour le diagnostic.
 
 * **soins** (`listgrid`, famille soin) : survie gagnée par chaque receveur (`marriage.heal_survival_gain`),
@@ -63,6 +64,9 @@ class L4Indices:
     control_top: list[tuple[str, float]] = field(default_factory=list)  # (aptitude, apport à `control`)
     unit_off: dict[str, float] = field(default_factory=dict)  # unité -> dégâts tout en place / nus (toutes)
     unit_def: dict[str, float] = field(default_factory=dict)  # unité -> PV effectifs tout en place / nus
+    dead: frozenset[str] = frozenset()  # noms des aptitudes mortes de la liste (sans receveur, lanceur absent…)
+    threats: dict = field(default_factory=dict)  # unité -> `assault.Threat` (tempo des rounds 1-2, `l3.tempo`)
+    teleports: tuple = ()  # `assault.TeleportWay` de la liste (esquives et menaces de pose, `l3.tempo`)
 
     @property
     def off(self) -> float:
@@ -173,6 +177,7 @@ def indices_from_report(rep) -> L4Indices:
         top=sorted(top, key=lambda t: -t[1])[:3],
         unit_off=unit_off,
         unit_def=unit_def,
+        dead=frozenset(a.name for a, _r in rep.dead),
     )
     ind.heal, ind.control, ind.heal_top, ind.control_top = heal_and_control(rep, units)
     if rep.curve is not None and rep.curve.rounds:
@@ -181,7 +186,10 @@ def indices_from_report(rep) -> L4Indices:
     if rep.assault is not None:
         for t in rep.assault.threats:  # clé = nom en base (« X (renforcé) » de la couche 4 → « X »)
             name = t.unit.removesuffix(" (renforcé)")
-            ind.charge[name] = max(ind.charge.get(name, 0.0), min(CHARGE_CAP, max(0.0, t.bonus - t.dry)))
+            ind.charge[name] = max(ind.charge.get(name, 0.0), min(CHARGE_CAP, max(0.0, t.shared - t.dry)))
+            if name not in ind.threats or t.peak > ind.threats[name].peak:
+                ind.threats[name] = t
+        ind.teleports = rep.assault.teleports
         ind.assault_p2 = max(
             (c.at_least[1] for sc in rep.assault.scenarios for c in sc.cases if len(c.at_least) > 1), default=0.0
         )

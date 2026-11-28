@@ -80,6 +80,9 @@ class ChargeSource:
     #: ne sert qu'après une charge du porteur (« Pick a friendly PARAGON that charged this turn », Chief of
     #: Revels) : pas un bonus permanent de la charge elle-même (Aeorl, 2026-11-25)
     after_charge: bool = False
+    #: une seule unité amie par tour pour toute l'armée (« Once Per Turn (Army) », cible unique : Open the Gates,
+    #: SOUND THE ATTACK!) : sert un chargeur, pas toute la liste (`Threat.shared`, revue T-rence/Kalirath 2026-11-28)
+    single: bool = False
 
 
 @dataclass(frozen=True)
@@ -108,6 +111,31 @@ class Threat:
     dry: float  # sans bonus ni relance
     bonus: float  # bonus permanents de la liste
     reroll: float  # + relance (ordre ou Cogs)
+    # tempo des rounds 1-2 (`pre_charge_moves`, 2026-11-27) : la portée « à pied » ci-dessus ne compte que les
+    # bonus passifs ; une liste lente avance aussi par ses mouvements activés (Mighty Destroyers : 3")
+    peak: float = 0.0  # mouvement + charge avec les bonus d'une fois par bataille (le round du grand coup)
+    extra: float = 0.0  # meilleur mouvement activé avant la charge, rejouable à chaque tour
+    extra_once: float = 0.0  # meilleur mouvement activé d'une fois par bataille
+    run_charge: bool = False  # peut courir et charger
+    tele: bool = False  # peut être téléporté / posé en réserve (`listing.teleporters`)
+    p9: float = 0.0  # P(charge de 9") avec les bonus de la liste : arrivée de réserve ou de téléportation
+    shared: float = 0.0  # comme `bonus`, sans les sources à cible unique 1×/tour d'armée (`ChargeSource.single`)
+
+
+@dataclass(frozen=True)
+class TeleportWay:
+    """Une façon de retirer une unité et de la reposer (réserve, téléportation, redéploiement), lue pour le tempo :
+    `timing` « own » = dans notre tour avant la charge (charge de 9" = pari, sans mouvement après la pose),
+    « reaction » = au tour adverse avant sa charge (esquive sans course ; portée complète à notre tour suivant),
+    « end » = en fin de tour ou après les combats (repositionnement : idem au tour suivant). Un sort de notre tour
+    passe aussi en « reaction » par Intervention Magique (`intervention`, 1 PC)."""
+
+    name: str
+    units: tuple[str, ...]
+    timing: str
+    per_battle: bool
+    p: float
+    intervention: bool = False
 
 
 @dataclass(frozen=True)
@@ -115,6 +143,7 @@ class Assault:
     sources: tuple[ChargeSource, ...]
     scenarios: tuple[AssaultScenario, ...]
     threats: tuple[Threat, ...] = ()
+    teleports: tuple[TeleportWay, ...] = ()
 
 
 # ----- cœur pur ---------------------------------------------------------------------
@@ -206,6 +235,7 @@ def charge_sources(
     for ab in abilities:
         if ab.uid in dead:
             continue
+        single = ab.scope == "one_friendly" and ab.frequency == "once_per_turn_army"
         per_battle = ab.frequency in _PER_BATTLE_FREQ or bool(
             _ONCE_PER_BATTLE_OPTION_RE.search(_SAME_TARGET_LIMIT_RE.sub("", ab.text))
         )
@@ -224,14 +254,14 @@ def charge_sources(
                     out.append(
                         ChargeSource(
                             ab.name, ab.source, "bonus", e.value, recv, p, per_battle,
-                            group=ab.exclusive_group, after_charge=after,
+                            group=ab.exclusive_group, after_charge=after, single=single,
                         )
                     )
             elif e.kind == "dice_count" and e.value > 0:
                 recv = recv_of(ab, e, bonus_text)
                 if recv:
                     mode = _DETAIL_MODE.get(e.detail, "3d6")
-                    out.append(ChargeSource(ab.name, ab.source, "dés", 0.0, recv, p, per_battle, mode))
+                    out.append(ChargeSource(ab.name, ab.source, "dés", 0.0, recv, p, per_battle, mode, single=single))
             elif e.kind == "reroll" and e.value >= 1.0:
                 recv = recv_of(ab, e, reroll_receivers(ab.text, units, vocab))
                 if recv:
@@ -259,6 +289,93 @@ def move_bonuses(
                 per = out.setdefault(u.name, {})
                 per[(ab.name, ab.source)] = max(e.value, per.get((ab.name, ab.source), 0.0))
     return {n: sum(v.values()) for n, v in out.items()}
+
+
+#: Mouvements activés qui rapprochent avant la charge : phases de notre tour jusqu'au mouvement.
+PRE_CHARGE_PHASES = ("Start of Turn", "Hero Phase", "Movement Phase")
+#: Course (D6) et déplacement « D6" » comptés à leur moyenne, comme la couche 1 (`value` = 3,5).
+RUN_INCHES = 3.5
+_NOT_PRE_CHARGE_RE = re.compile(r"\bcharged this turn\b|\bRetreat\b|\bmust end that move in combat\b", re.I)
+#: « If it was in combat at the start of the move, it must end that move in combat » (Mighty Destroyers) : la
+#: contrainte ne vaut que pour une unité déjà au combat, le mouvement sert bien avant la charge.
+_IN_COMBAT_CLAUSE_RE = re.compile(
+    r"If it was in combat at the start of the move, it must end that move in combat\.?", re.I
+)
+
+
+def pre_charge_moves(
+    abilities, units: list[Unit], vocab: frozenset[str], dead: frozenset[str] = frozenset()
+) -> tuple[dict[str, float], dict[str, float], frozenset[str]]:
+    """Mouvements activés avant la charge (`move` / `extra_move` > 0 de nos phases des héros et de mouvement, hors
+    passifs déjà dans `move_bonuses`), par unité : (meilleur rejouable chaque tour, meilleur 1×/bataille), plus les
+    receveurs de « courir et charger ». « Normal Move » supplémentaire (`extra_move`, valeur 0) = son mouvement.
+    Une aptitude d'armée 1×/tour (Mighty Destroyers) ne sert qu'une unité : c'est une portée de la meilleure unité,
+    pas de toute l'armée. Les conditions (« pas au combat », jet de 3+ pondéré sous 1/2) sont supposées tenues."""
+    from .listing import effect_ability, list_receivers
+    from .marriage import reach
+
+    turn: dict[str, float] = {}
+    once: dict[str, float] = {}
+    run: set[str] = set()
+    for ab in abilities:
+        if ab.uid in dead or ab.summon_prob < 1.0 or ab.turn_side == "enemy" or ab.charge_required:
+            continue
+        for e in ab.effects:
+            if e.side == "enemy":
+                continue
+            recv = [u for u, _r in list_receivers(effect_ability(ab, e.friendly_target), units, vocab)]
+            if e.kind == "run_and_charge":
+                run |= {u.name for u in recv}
+                continue
+            if (
+                e.kind not in ("move", "extra_move")
+                or ab.frequency == "passive"
+                or ab.phase not in PRE_CHARGE_PHASES
+                or ab.activation_prob < 0.5
+                or _NOT_PRE_CHARGE_RE.search(_IN_COMBAT_CLAUSE_RE.sub("", ab.text or ""))
+            ):
+                continue
+            target = once if ab.frequency in _PER_BATTLE_FREQ else turn
+            for u in recv:
+                v = e.value if e.value > 0 else (reach(u) if e.kind == "extra_move" else 0.0)
+                target[u.name] = max(target.get(u.name, 0.0), v)
+    return turn, once, frozenset(run)
+
+
+_REACTION_PHASES = ("Start of Turn", "Hero Phase", "Movement Phase", "Shooting Phase", "Charge Phase")
+
+
+def teleport_ways(
+    abilities, units: list[Unit], vocab: frozenset[str], dead: frozenset[str] = frozenset()
+) -> tuple[TeleportWay, ...]:
+    """Réserves et téléportations de la liste, avec leur moment (`TeleportWay.timing`) et leurs receveurs (mêmes
+    receveurs que `listing.teleporters`)."""
+    from .listing import effect_ability, list_receivers
+
+    out: list[TeleportWay] = []
+    for a in abilities:
+        if a.uid in dead or not any(e.kind in ("deep_strike", "redeploy") for e in a.effects):
+            continue
+        if a.scope in ("self", "unknown") and a.carriers:
+            recv = {u.name for u in units if u.name in a.carriers}
+        else:
+            recv = {u.name for e in a.effects if e.kind in ("deep_strike", "redeploy")
+                    for u, _r in list_receivers(effect_ability(a, e.friendly_target), units, vocab)}
+        if not recv:
+            continue
+        side, phase = a.turn_side, a.phase
+        if side in ("any", "enemy") and phase in _REACTION_PHASES:
+            timing = "reaction"
+        elif phase in ("End of Turn", "Combat Phase") and side in ("any", "enemy", "yours"):
+            timing = "end"
+        else:
+            timing = "own"
+        spell = (a.cost_type or "").lower() == "spell"
+        out.append(TeleportWay(
+            a.name, tuple(sorted(recv)), timing, a.frequency in _PER_BATTLE_FREQ,
+            a.summon_prob * a.activation_prob, intervention=spell and timing == "own",
+        ))
+    return tuple(out)
 
 
 #: « set it up again within ½" of an enemy unit and wholly within X" of a terrain feature …, where X is equal to the
@@ -390,10 +507,14 @@ def assault(
     distinct = list({u.name: u for u in units}.values())
     srcs = charge_sources(abilities, distinct, vocab, dead)
     ch = chargers(units, share_melee, melee_dmg or {})
-    if len(ch) < 2:
+    # menace : toute unité de mêlée qui charge, pas seulement les gros frappeurs — un monstre « second rang »
+    # (Stonehorn, Frostlord sous la bulle 3D6 de Kragnos) charge aussi et déclenche ses règles d'impact
+    # (revue Sharowkyn, 2026-11-27)
+    melee_all = chargers(units, share_melee, {})
+    if not melee_all:
         return None
     scen = []
-    tp = [u for u in ch if u.name in teleporters]
+    tp = [u for u in ch if u.name in teleporters] if len(ch) >= 2 else []
     if len(tp) >= 2:
         # P du saut : le sort de téléportation le plus sûr de la liste (une aptitude propre, sans jet, vaut 1)
         tp_spells = [
@@ -422,6 +543,8 @@ def assault(
     def move(u: Unit) -> float:
         return reach(u) + mv.get(u.name, 0.0)
 
+    turn, once, run = pre_charge_moves(abilities, distinct, vocab, dead)
+    shared_srcs = [s for s in srcs if not s.single]
     threats = tuple(
         Threat(
             u.name,
@@ -429,10 +552,18 @@ def assault(
             move(u) + longest_charge(0.0, False),
             move(u) + longest_charge(_bonus(u, srcs, False), False, dice=_dice(u, srcs, False)),
             move(u) + longest_charge(_bonus(u, srcs, False), True, dice=_dice(u, srcs, False)),
+            peak=move(u) + longest_charge(_bonus(u, srcs, True), False, dice=_dice(u, srcs, True)),
+            extra=turn.get(u.name, 0.0),
+            extra_once=once.get(u.name, 0.0),
+            run_charge=u.name in run,
+            tele=u.name in teleporters,
+            p9=max(p_roll(TELEPORT_GAP, _bonus(u, srcs, True), False, d) for d in _dice(u, srcs, True)),
+            shared=move(u)
+            + longest_charge(_bonus(u, shared_srcs, False), False, dice=_dice(u, shared_srcs, False)),
         )
-        for u in {x.name: x for x in ch}.values()
+        for u in {x.name: x for x in melee_all}.values()
     )
-    return Assault(tuple(srcs), tuple(scen), threats)
+    return Assault(tuple(srcs), tuple(scen), threats, teleport_ways(abilities, distinct, vocab, dead))
 
 
 def longest_charge(bonus: float, reroll: bool, p: float = THREAT_P, dice: str = "2d6") -> float:

@@ -109,7 +109,13 @@ def scope_of(declare: str, effect: str) -> tuple[Scope, Optional[int], bool]:
         if _enemy_first(seg):
             return ("enemy_aura" if multi else "one_enemy"), rng, wholly
         if re.search(r"\bfriendly\b|unit in this|units in this", seg):
-            return ("friendly_aura" if multi and rng else "one_friendly"), rng, wholly
+            if multi and rng:
+                return "friendly_aura", rng, wholly
+            # v43 : « Pick each friendly OGOR MAWTRIBES unit that … to be the targets » (Grub's Up, Bloodgreed,
+            # Final Frenzy) : toutes les unités qui remplissent la condition, pas une seule
+            if re.search(r"\b(?:each|all) friendly\b", seg):
+                return "army", None, False
+            return "one_friendly", rng, wholly
         if re.search(r"this unit|this model", seg):
             return "self", None, False
     m = _FRIENDLY_AURA.search(effect) or _FRIENDLY_AURA.search(declare)

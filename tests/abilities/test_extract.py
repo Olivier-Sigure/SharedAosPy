@@ -2285,3 +2285,12 @@ def test_v41_protection_readings():
     (e,) = [x for x in _effs(_raw("Ignore negative modifiers to save rolls for friendly NIGHTHAUNT units."))
             if x.kind == "damage_ignore"]
     assert e.stat == "save_neg"
+
+
+def test_scope_pick_each_friendly_is_army():
+    """v43 : « Pick each friendly X unit that … to be the targets » = toutes les unités X, pas une seule."""
+    from aospy.abilities.extract.scope import scope_of
+
+    declare = "Pick each friendly OGOR MAWTRIBES unit that has used the 'Eat 'Em Alive' ability this battle to be the targets."
+    assert scope_of(declare, "Heal (D3) each target.")[0] == "army"
+    assert scope_of("Pick a friendly OGOR unit to be the target.", "Heal (D3) the target.")[0] == "one_friendly"
