@@ -1088,11 +1088,26 @@ def screens(al: "ArmyList") -> int:
     )
 
 
+#: liste rapide (utilisateur, 2026-11-28 : 5 Bloodthirsters d'Antoine, monstres volants de SoDarkSnow) : assez de
+#: mouvement pour concentrer toute l'armée sans bulle de charge — FAST_SHARE des points chargent à FAST_REACH" ou plus
+#: (mouvement + VOL + charge réussie à 50 % avec les bonus d'armée, `assault.Threat.shared`)
+FAST_REACH = 19.0
+FAST_SHARE = 0.7
+
+
+def _reach(al: "ArmyList", e: "Entry") -> float:
+    t = al.l4.threats.get(e.unit.name) if al.l4 is not None else None
+    return (t.shared + (1.0 if "FLY" in e.unit.keywords else 0.0)) if t is not None else 0.0
+
+
 def bubble_charger(al: "ArmyList") -> bool:
+    """Liste qui peut charger un flanc avec toute l'armée : bulle de charge (≥ BUBBLE_CHARGE_INCHES sur BUBBLE_SHARE
+    des points) ou armée rapide (≥ FAST_REACH" sur FAST_SHARE des points)."""
     if al.l4 is None or not al.points:
         return False
-    pts = sum(e.points for e in al.entries if al.l4.charge.get(e.unit.name, 0.0) >= BUBBLE_CHARGE_INCHES)
-    return pts / al.points >= BUBBLE_SHARE
+    bubble = sum(e.points for e in al.entries if al.l4.charge.get(e.unit.name, 0.0) >= BUBBLE_CHARGE_INCHES)
+    fast = sum(e.points for e in al.entries if _reach(al, e) >= FAST_REACH)
+    return bubble / al.points >= BUBBLE_SHARE or fast / al.points >= FAST_SHARE
 
 
 #: 2e flanc : la part du dispositif restée libre (la plus excentrée) recharge un flanc frais ; le reste est en mêlée
