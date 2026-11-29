@@ -65,9 +65,18 @@ choix du défenseur repose sur une case pivot, le signaler au capitaine. Expliqu
    aussi sur `robustesse`). Score = grille + composante scénario des **3 cartes de la ronde seulement** (§0) +
    0,5 × écart des pts de tactique attendus (`aospy l3 tactiques --ronde N` pour la
    correction tactiques seule, `--player P` pour le détail d'une liste).
+   **Mode carnage** (`--carnage chercher|eviter [--risque λ]`, `l3/carnage.py`, 2026-11-27, seuils à valider) :
+   paire carnage = les deux listes retirent vite l'armée adverse (min des deux indices d'attrition ≥ 0,55,
+   plein à 0,70) sans que le terme combat désigne un favori ; σ de l'issue jusqu'à 8 pts de victoire. Case =
+   score ± λ·σ (λ = 0,5). `chercher` si la ronde s'annonce perdue, `eviter` si on est devant ; l'adversaire
+   fait l'inverse (somme nulle). La valeur affichée est alors une utilité ; la valeur neutre est donnée à côté.
 3. Lire : valeur de la ronde, notre défenseur (plancher et proba), leur défenseur attendu, les étapes où le
    choix est serré (écart < 1 pt de victoire entre deux options = indifférent, décider sur le confort des joueurs).
-4. Plan écrit pour le capitaine : défenseur par étape, paires d'attaquants à proposer selon leur défenseur,
+4. Plan détaillé : `aospy l3 plan-appariement --team <équipe> [--ronde N]` (~35 s/ronde, `l3/pairing_plan.py`)
+   → `scratch/output/appariement/L3 aller/<équipe>/Ronde N - contre X.md` + `00 Index.md` : grilles des 3 maps,
+   défenseurs anticipés map 1/2/3 des deux côtés, étape 1 détaillée (leurs défenseurs plausibles → nos paires,
+   leurs paires → notre choix), 3-5 déroulés complets justifiés (ligne principale + leurs écarts plausibles).
+5. Plan écrit pour le capitaine : défenseur par étape, paires d'attaquants à proposer selon leur défenseur,
    listes à ne jamais laisser choisir (nos pires cases), et leurs coups attendus.
 
 ## 2. Pendant l'appariement : coup suivant

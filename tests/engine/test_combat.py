@@ -712,3 +712,22 @@ def test_mortal_on_hit_skips_wound_and_save_but_not_ward():
     assert expected_weapon_damage(w, 1, _unit(save=2), CombatModifiers()) == pytest.approx(3.0)
     assert expected_weapon_damage(w, 1, _unit(save=2, ward=5), CombatModifiers()) == pytest.approx(2.0)
     assert _is_mortal_on_hit("No Wound Roll (Mortal)")
+
+
+def test_defender_ignore_rend_ethereal():
+    """Éthérés : la Perforation (arme + Anti-X) ne dégrade plus la sauvegarde ; la défense totale reste."""
+    import dataclasses
+
+    from aospy.domain.models import Unit, Weapon
+    from aospy.engine.combat import CombatModifiers, expected_weapon_damage, weapon_damage_moments
+
+    w = Weapon(
+        name="Hache", kind="melee", attacks=10, hit=3, wound=3, rend=2, damage=2, abilities="Anti-HERO (+1 Rend)"
+    )
+    w0 = dataclasses.replace(w, rend=0, abilities=None)
+    d = Unit(name="Spectre", army_id=1, move=6, save=4, health=5, control=1, models=1, points=100,
+             keywords=frozenset({"HERO", "NIGHTHAUNT"}))
+    eth = CombatModifiers(defender_ignore_rend=True)
+    assert expected_weapon_damage(w, 1, d, eth) == pytest.approx(expected_weapon_damage(w0, 1, d, CombatModifiers()))
+    assert expected_weapon_damage(w, 1, d, eth) < expected_weapon_damage(w, 1, d, CombatModifiers())
+    assert weapon_damage_moments(w, 1, d, eth)[0] == pytest.approx(expected_weapon_damage(w0, 1, d, CombatModifiers()))

@@ -33,6 +33,9 @@ OUR_FOLDERS = {"Melusior": "Melusior", "Vae Victis Vernou": "Vae Victis Vernou"}
 OUR_ALIASES = {"Sharowkyn": "Sharowkin", "Cartoone": "Cartoon", "Laytorne": "Laytorn", "MuaD_Dib": "Muad_Dib"}
 # Faction en base -> ligne de faction de l'App (tomes multi-factions).
 APP_FACTION = {"Kruleboyz": "Orruk Warclans | Kruleboyz", "Ironjawz": "Orruk Warclans | Ironjawz"}
+# Joueurs qui jouent en anglais : en mode FR, leur aide de jeu est aussi générée dans ce mode (PDF seul ;
+# la JSON FR reste celle de l'analyse).
+PLAYER_AID_MODE = {"SoDarkSnow": "en-split-simple"}
 
 _UNIT = re.compile(r"^(?:\d+x\s+)?(?P<name>.+?)\s*\((?P<pts>\d+)(?:\s*(?:pts|points))?\)\s*(?P<rest>.*)$", re.I)
 _REGIMENT = re.compile(r"^[-=\s]*(General[’']s Regiment|Regiment #?\d+)\b", re.I)
@@ -260,6 +263,13 @@ def main(argv: list[str] | None = None) -> int:
                     for k, v in res.ability_cards.items()
                 }
                 out.with_suffix(".json").write_text(json.dumps(cards, ensure_ascii=False, indent=1), encoding="utf-8")
+                player_mode = PLAYER_AID_MODE.get(player)
+                if player_mode and args.mode.startswith("fr"):
+                    aid = PDF_DIR / team / f"{player} ({player_mode}).pdf"
+                    aid_res = build_roster_pdf(path, aid, mode=player_mode)
+                    if aid_res.scenario_output_path and Path(aid_res.scenario_output_path).exists():
+                        Path(aid_res.scenario_output_path).unlink()
+                    report[player]["pdf_joueur"] = str(aid.relative_to(mx.ROOT))
                 report[player].update(
                     pdf=str(out.relative_to(mx.ROOT)),
                     units_unmatched=res.units_unmatched,

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" width="240" height="300">
+  <g stroke="#2b2118" stroke-linejoin="round" stroke-linecap="round">
+    <!-- cleaver blade behind head -->
+    <path d="M168 16 L226 10 C232 10 234 16 232 22 L226 94 L196 96 L176 74 Z" fill="#b8c2c8" stroke-width="5"/>
+    <path d="M226 50 L226 94 L196 96 L186 84 Z" fill="#8c979e" stroke="none"/>
+    <path d="M182 22 L222 18" fill="none" stroke="#fff" stroke-width="3"/>
+    <circle cx="214" cy="32" r="5" fill="#fff" stroke-width="2.5"/>
+    <path d="M232 40 L226 44 L232 50" fill="none" stroke-width="2.5"/>
+    <!-- body / belly -->
+    <path d="M14 292 C6 230 26 170 70 152 L170 152 C214 170 236 230 226 292 Z" fill="#e6c3a0" stroke-width="5"/>
+    <path d="M14 292 C8 240 22 196 46 172 C38 210 38 252 50 292 Z" fill="#c99d7a" stroke="none"/>
+    <path d="M226 292 C232 240 218 196 194 172 C202 210 202 252 190 292 Z" fill="#c99d7a" stroke="none"/>
+    <!-- leather straps -->
+    <path d="M40 176 L84 212 L78 224 L32 188 Z" fill="#7a4a2a" stroke-width="3.5"/>
+    <path d="M200 176 L156 212 L162 224 L208 188 Z" fill="#7a4a2a" stroke-width="3.5"/>
+    <!-- gut plate -->
+    <path d="M58 206 C60 184 90 172 120 172 C150 172 180 184 182 206 L184 260 C184 284 156 294 120 294 C84 294 56 284 56 260 Z" fill="#aeb8be" stroke-width="5"/>
+    <path d="M56 246 L56 260 C56 284 84 294 120 294 C156 294 184 284 184 260 L184 246 C176 270 150 280 120 280 C90 280 64 270 56 246 Z" fill="#87929a" stroke="none"/>
+    <!-- maw on gut plate -->
+    <path d="M74 220 C90 212 150 212 166 220 C164 252 146 270 120 270 C94 270 76 252 74 220 Z" fill="#3a1e1a" stroke-width="4"/>
+    <path d="M86 232 C100 236 140 236 154 232 C150 254 136 262 120 262 C104 262 90 254 86 232 Z" fill="#7a2a2a" stroke="none"/>
+    <!-- plate teeth top -->
+    <path d="M78 220 L86 236 L94 218 L102 238 L110 217 L120 240 L130 217 L138 238 L146 218 L154 236 L162 220" fill="#f2ecd8" stroke-width="3"/>
+    <!-- plate teeth bottom -->
+    <path d="M90 256 L98 246 L106 262 L114 248 L120 266 L126 248 L134 262 L142 246 L150 256 C140 268 100 268 90 256 Z" fill="#f2ecd8" stroke-width="3"/>
+    <!-- rivets -->
+    <circle cx="70" cy="200" r="4" fill="#dfe6ea" stroke-width="2.5"/>
+    <circle cx="170" cy="200" r="4" fill="#dfe6ea" stroke-width="2.5"/>
+    <circle cx="68" cy="270" r="4" fill="#dfe6ea" stroke-width="2.5"/>
+    <circle cx="172" cy="270" r="4" fill="#dfe6ea" stroke-width="2.5"/>
+    <path d="M86 186 C100 180 120 180 132 182" fill="none" stroke="#fff" stroke-width="4"/>
+    <!-- head -->
+    <path d="M44 100 C40 54 76 30 120 30 C164 30 200 54 196 100 C194 140 166 166 120 166 C74 166 46 140 44 100 Z" fill="#e6c3a0" stroke-width="5"/>
+    <path d="M48 112 C56 146 84 164 120 166 C96 158 72 140 62 110 Z" fill="#c99d7a" stroke="none"/>
+    <!-- ears -->
+    <path d="M46 92 C30 84 24 100 32 112 C38 120 46 118 50 112 Z" fill="#e6c3a0" stroke-width="4"/>
+    <path d="M194 92 C210 84 216 100 208 112 C202 120 194 118 190 112 Z" fill="#e6c3a0" stroke-width="4"/>
+    <circle cx="34" cy="116" r="5" fill="none" stroke="#d6a53a" stroke-width="3"/>
+    <!-- bald head shine and topknot -->
+    <path d="M100 30 C104 16 136 16 140 30 C134 26 106 26 100 30 Z" fill="#3a2a20" stroke-width="3"/>
+    <path d="M114 20 C110 8 124 4 128 12 C130 18 126 22 120 22" fill="#3a2a20" stroke-width="3"/>
+    <ellipse cx="88" cy="48" rx="14" ry="6" fill="#fff" stroke="none" transform="rotate(-20 88 48)"/>
+    <!-- tiny eyes, heavy brows -->
+    <path d="M70 80 C82 72 98 74 106 82" fill="none" stroke-width="7"/>
+    <path d="M134 82 C142 74 158 72 170 80" fill="none" stroke-width="7"/>
+    <ellipse cx="90" cy="92" rx="6" ry="5" fill="#fff" stroke-width="3"/>
+    <circle cx="91" cy="92" r="2.5" fill="#2b2118" stroke="none"/>
+    <ellipse cx="150" cy="92" rx="6" ry="5" fill="#fff" stroke-width="3"/>
+    <circle cx="149" cy="92" r="2.5" fill="#2b2118" stroke="none"/>
+    <!-- cheeks -->
+    <ellipse cx="68" cy="112" rx="13" ry="8" fill="#e89a8a" stroke="none"/>
+    <ellipse cx="172" cy="112" rx="13" ry="8" fill="#e89a8a" stroke="none"/>
+    <!-- nose -->
+    <path d="M110 92 C104 106 100 114 108 118 C114 122 126 122 132 118 C140 114 136 106 130 92" fill="#d9a888" stroke-width="3.5"/>
+    <circle cx="112" cy="114" r="2.5" fill="#2b2118" stroke="none"/>
+    <circle cx="128" cy="114" r="2.5" fill="#2b2118" stroke="none"/>
+    <!-- huge grin -->
+    <path d="M62 120 C80 128 160 128 178 120 C176 150 152 160 120 160 C88 160 64 150 62 120 Z" fill="#5a1e1e" stroke-width="4.5"/>
+    <path d="M68 124 C88 132 152 132 172 124 L170 134 C150 140 90 140 70 134 Z" fill="#fbf4e0" stroke-width="2.5"/>
+    <path d="M86 128 L86 138 M104 130 L104 140 M120 131 L120 141 M136 130 L136 140 M154 128 L154 138" fill="none" stroke-width="2"/>
+    <path d="M90 156 L94 146 L100 156 Z" fill="#fbf4e0" stroke-width="2.5"/>
+    <path d="M140 156 L146 144 L152 155 Z" fill="#fbf4e0" stroke-width="2.5"/>
+    <path d="M110 152 C114 146 126 146 130 152" fill="#d95f6a" stroke="none"/>
+    <!-- chin stubble -->
+    <path d="M100 164 L102 168 M112 166 L113 170 M124 166 L125 170 M136 164 L137 168" fill="none" stroke-width="2"/>
+    <!-- scar -->
+    <path d="M156 54 L170 74 M158 64 L166 60 M162 70 L170 66" fill="none" stroke="#a0604a" stroke-width="2.5"/>
+    <!-- arm, handle and fist -->
+    <path d="M166 206 C172 180 184 158 198 146 L230 158 C228 180 220 202 210 220 Z" fill="#e6c3a0" stroke-width="4.5"/>
+    <path d="M206 210 C214 194 220 178 224 160 L218 158 C214 176 206 192 196 206 Z" fill="#c99d7a" stroke="none"/>
+    <path d="M204 92 L214 168" fill="none" stroke="#2b2118" stroke-width="14"/>
+    <path d="M204 92 L214 168" fill="none" stroke="#7a4a2a" stroke-width="8"/>
+    <path d="M194 148 C192 136 204 128 214 130 C226 130 232 140 230 152 C228 162 218 166 208 164 C200 162 194 158 194 148 Z" fill="#e6c3a0" stroke-width="4.5"/>
+    <path d="M200 138 L222 140 M198 148 L226 150 M200 157 L222 158" fill="none" stroke-width="2.5"/>
+  </g>
+</svg>

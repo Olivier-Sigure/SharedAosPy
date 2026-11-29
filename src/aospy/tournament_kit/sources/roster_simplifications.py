@@ -269,7 +269,7 @@ class RosterSimplifications:
         out = []
         for ab in pool:
             phases = None if is_choice_copy(ab) else self.phase_overrides.get(ability_join_key(ab.name))
-            out.extend([ab] if phases is None else [replace(ab, ability_phase=ph) for ph in phases])
+            out.extend([ab] if phases is None else [replace(ab, ability_phase=ph, phase_forced=True) for ph in phases])
         return out
 
     def is_removed(self, ab: AbilityEntry) -> bool:

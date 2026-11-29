@@ -160,6 +160,7 @@ _EN_LABELS: dict[str, str] = {
     "Aptitude : valeur de récitation. Warscroll : niveau de Prêtre.": "Ability: chanting value. Warscroll: Priest level.",
     "Ordre : coût en points d’ordre": "Command: command point cost",
     "Dîme de sang : coût en points de dîme de sang": "Blood tithe: blood tithe point cost",
+    "Arbre de déverrouillage : flèche = prérequis ; plusieurs flèches entrantes = l'une ou l'autre suffit.": "Unlock tree: arrow = prerequisite; several incoming arrows = any one of them is enough.",
     "Dés de rage : « +N » gagnés, sinon nombre dépensé": "Rage dice: “+N” gained, otherwise number spent",
     "Niveau de fureur : « +N » augmenté, sinon diminué": "Fury level: “+N” increased, otherwise decreased",
     "NOM D'UNITÉ": "UNIT NAME",

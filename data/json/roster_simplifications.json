@@ -1027,7 +1027,7 @@
         "Bénédiction des Armes": "<b>Cible :</b> une unité d'<b>Éternels de l'Orage</b> amie visible et entièrement à 12\" du <b>Lord-Relictor</b>.<ul><li>+1 Attaque aux armes de mêlée de la cible jusqu'au début de votre prochain tour.</li><li>Sur 12+ : toutes les unités d'<b>Éternels de l'Orage</b> amies visibles entièrement à 12\" de lui.</li></ul>",
         "Translocation": "<b>Cible :</b> une unité d'<b>Éternels de l'Orage</b> amie visible et entièrement à 12\" du <b>Lord-Relictor</b>.<ul><li>Retirez-la et replacez-la à plus de 9\" des unités ennemies.</li><li>Sur 8+ : −1 aux jets de touche des attaques qui la ciblent pour le restant du round.</li></ul>",
         "Prêtre Mortis": "+1 aux jets de récitation.",
-        "Chambre d'Avant-garde": "Une seule unité par tour, <b>Neave</b> <i>ou</i> les <b>Vanguard-Raptors</b> : pour le restant du tour, elle peut utiliser des aptitudes de <b>Tir</b> et/ou de <b>Charge</b> même après une <b>Course</b> ou un <b>Repli</b>.",
+        "Chambre d'Avant-garde": "À déclarer en <b>phase des héros</b>. Une seule unité par tour, <b>Neave</b> <i>ou</i> les <b>Vanguard-Raptors</b> : pour le restant du tour, elle peut utiliser des aptitudes de <b>Tir</b> et/ou de <b>Charge</b> même après une <b>Course</b> ou un <b>Repli</b>.",
         "Descendants de l'Orage": "<b>Cible :</b> une unité d'<b>Éternels de l'Orage</b> amie dans le Royaume Céleste.<br/>Placez-la n'importe où à plus de 9\" des unités ennemies. Puis :<ul><li><b>Choc et Stupeur</b> : si c'est le <b>Lord-Imperatant</b>, ou si elle est placée entièrement à 12\" de lui : −1 aux jets de touche des attaques qui la ciblent pour le restant du round.</li><li><b>Impact Flamboyant</b> (<b>Annihilators</b> placés ainsi à ce tour) : jusqu'à 3 unités ennemies à 10\" d'eux ; 1D3 par cible, sur 2+ autant de dégâts mortels.</li><li><b>Guidés par la Foudre</b> (×1 / bataille, armée) : jusqu'à 3 unités placées ainsi à ce tour, entièrement à 12\" du <b>Lord-Imperatant</b>, se déplacent de D3\" chacune, sans entrer en mêlée.</li></ul>",
         "Châtiment Divin": "<b>Cible :</b> le <b>Celestant-Prime</b>, s'il est dans le Royaume Céleste.<br/>Placez-le à plus de (10 − n° du round)\" des unités ennemies.",
         "Descendus des Cieux": "<b>Cible :</b> <b>Vanguard-Raptors</b>, <b>Prosecutors</b> ou <b>Annihilators</b> détruits.<br/>Placez une unité de remplacement de 3 figurines (la moitié des 6) à plus de 9\" des unités ennemies.",
@@ -1081,7 +1081,11 @@
           "Combat Phase"
         ],
         "Aura de Pureté": "Charge Phase",
-        "Pennon de Majesté Azyrite": "Hero Phase"
+        "Pennon de Majesté Azyrite": "Hero Phase",
+        "Chambre d'Avant-garde": [
+          "Hero Phase",
+          "Movement Phase"
+        ]
       },
       "section_order": {
         "hero": [

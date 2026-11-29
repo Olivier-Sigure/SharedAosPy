@@ -22,7 +22,12 @@ Pendant l'appariement, décrire ce qui est déjà révélé pour obtenir le coup
   --joue NOUS:EUX (parties déjà fixées, répétable), --def NOUS:EUX (défenseurs révélés),
   --att A,B:C,D (nos 2 attaquants : leurs 2 attaquants).
 
+Mode carnage (`l3/carnage.py`) : `--carnage chercher|eviter [--risque λ]` ajoute (chercher) ou retire
+(eviter) λ × σ carnage à chaque case, σ = écart-type de l'issue quand les deux listes s'entretuent
+sans vainqueur net. Chercher quand la ronde s'annonce perdue, éviter quand on est devant.
+
 Usage : aospy l3 pairing --team Melusior --ronde 1 [--mode mixte|prudent] [--sans-notes] [--sans-tactiques]
+        [--carnage chercher|eviter] [--risque 0.5]
 """
 
 from __future__ import annotations
@@ -164,6 +169,19 @@ def _table(title, labels_row, M, solver, col_labels):
     return out
 
 
+def _carnage_lines(inp, neutral) -> list[str]:
+    """Paires carnage de la ronde (σ > 0), de la plus violente à la moins violente."""
+    rows = sorted(((s, u, t) for (u, t), s in inp.spread.items() if s > 0.05), reverse=True)
+    out = ["## Paires carnage (σ de l'issue en pts de victoire, l3/carnage.py)", ""]
+    if not rows:
+        return out + ["Aucune : pas de paire où les deux listes s'entretuent sans vainqueur net.", ""]
+    out += ["| Nous | Eux | σ carnage | Score neutre (map 1/2/3) |", "|---|---|---:|---|"]
+    for s, u, t in rows:
+        out.append(f"| {u} | {t} | {s:.1f} | {' / '.join(sgn(inp.at(u, t, m)) for m in inp.maps)} |")
+    return out + ["", f"Valeur de la ronde sans préférence carnage : {sgn(neutral)} (les valeurs ci-dessous "
+                      "incluent le bonus/malus carnage : utilité, pas espérance de pts).", ""]
+
+
 def _parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="aospy l3 pairing", description=__doc__.split("\n")[0])
     ap.add_argument("--team", required=True, help="Melusior ou « Vae Victis Vernou »")
@@ -173,7 +191,11 @@ def _parser() -> argparse.ArgumentParser:
     ap.add_argument("--scenario", choices=["centre", "brut", "notes"], default="centre",
                     help="composante scénario : centre (aisance − moyenne de la liste, défaut), brut, notes (ancien)")
     ap.add_argument("--sans-tactiques", action="store_true", help="sans la correction tactiques de bataille")
-    ap.add_argument("--joue",action="append", default=[], metavar="NOUS:EUX", help="partie déjà fixée")
+    ap.add_argument("--carnage", choices=["chercher", "eviter"],
+                    help="préférence pour les matchups carnage (variance de l'issue, l3/carnage.py)")
+    ap.add_argument("--risque", type=float, default=None, metavar="λ",
+                    help="poids de la préférence carnage, pts de victoire par pt de σ (défaut 0,5)")
+    ap.add_argument("--joue", action="append", default=[], metavar="NOUS:EUX", help="partie déjà fixée")
     ap.add_argument("--def", dest="defs", metavar="NOUS:EUX", help="défenseurs révélés à l'étape en cours")
     ap.add_argument("--att", metavar="A,B:C,D", help="attaquants révélés : nos 2 : leurs 2")
     return ap
@@ -188,11 +210,22 @@ def render(a: argparse.Namespace) -> str:
             import scipy  # noqa: F401
         except ImportError:
             raise SystemExit("Mode mixte : installer l'extra `[analysis]` (scipy), ou --mode prudent.") from None
-    inp = build_input(team, a.ronde, notes=not a.sans_notes, tactics=not a.sans_tactiques, scenario=a.scenario)
+    inp = build_input(team, a.ronde, notes=not a.sans_notes, tactics=not a.sans_tactiques, scenario=a.scenario,
+                      carnage=bool(a.carnage))
     if inp is None:
         raise SystemExit(f"{team} ne joue pas la ronde {a.ronde} (BYE).")
     opp, maps, ours, theirs = inp.opponent, inp.maps, inp.ours, inp.theirs
-    P = Pairing(inp.at, ours, theirs, maps, a.mode)
+    score = inp.at
+    if a.carnage:
+        from .carnage import RISQUE
+
+        lam = (RISQUE if a.risque is None else a.risque) * (1 if a.carnage == "chercher" else -1)
+        neutral = Pairing(inp.at, ours, theirs, maps, a.mode).value(frozenset(ours), frozenset(theirs))
+
+        def score(u, t, m):
+            return inp.at(u, t, m) + lam * inp.spread[(u, t)]
+
+    P = Pairing(score, ours, theirs, maps, a.mode)
     solver = P.solve
 
     U, T = frozenset(ours), frozenset(theirs)
@@ -211,9 +244,12 @@ def render(a: argparse.Namespace) -> str:
         "",
         f"Maps : {' · '.join(maps)} · score = grille"
         + ("" if a.sans_notes else f" + scénario ({a.scenario})")
-        + ("" if a.sans_tactiques else " + tactiques de bataille (l3/tactics.py)"),
+        + ("" if a.sans_tactiques else " + tactiques de bataille (l3/tactics.py)")
+        + (f" {'+' if lam > 0 else '−'} {abs(lam):g} × σ carnage ({a.carnage})" if a.carnage else ""),
         "",
     ]
+    if a.carnage:
+        out += _carnage_lines(inp, neutral)
     if fixed or a.joue:
         out += [f"Parties fixées : {', '.join(a.joue)} ({sgn(fixed)})", ""]
     rest = P.value(U, T)

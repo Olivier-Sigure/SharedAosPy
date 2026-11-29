@@ -275,6 +275,9 @@ class AbilityEntry:
     # texte Wahapedia d'origine avant tout correctif français (cf.
     # `split_pool._mark_self_profile`/`render/phases.is_self_profile_modifier`).
     self_profile: bool = False
+    # phase imposée par `roster_simplifications.phase_overrides` : prime sur
+    # la phase nommée par `condition` (cf. `render/phases.classify_phase`).
+    phase_forced: bool = False
     # rang explicite de la sous-section de l'aptitude dans son bandeau de
     # phase (mode sectionné, cf. `render/phases._section_rank`) — posé
     # uniquement par `roster_simplifications.py` (`before_spells`).

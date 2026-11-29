@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" width="240" height="300">
+  <g stroke="#2b2118" stroke-linejoin="round" stroke-linecap="round">
+    <!-- tree-trunk club (behind) -->
+    <path d="M14,292 L42,292 L62,44 C56,32 20,28 8,40 Z" fill="#6b4a2b" stroke-width="5"/>
+    <path d="M32,292 L42,292 L62,44 C58,38 52,36 46,36 Z" fill="#53381f" stroke="none"/>
+    <path d="M24,80 C28,96 26,112 30,128 M36,150 C34,170 38,186 36,204 M22,214 C26,232 22,250 26,266" fill="none" stroke-width="2.5"/>
+    <ellipse cx="35" cy="40" rx="27" ry="9" fill="#b08a5a" stroke-width="3.5"/>
+    <path d="M22,40 C30,36 42,36 50,41 M28,42 C34,40 40,40 44,43" fill="none" stroke="#6b4a2b" stroke-width="2"/>
+    <ellipse cx="34" cy="110" rx="6" ry="9" fill="#53381f" stroke-width="2.5"/>
+    <ellipse cx="26" cy="190" rx="5" ry="8" fill="#53381f" stroke-width="2.5"/>
+    <path d="M24,70 L8,52" fill="none" stroke-width="9"/>
+    <path d="M24,70 L8,52" fill="none" stroke="#6b4a2b" stroke-width="4"/>
+    <path d="M8,52 C0,40 6,26 18,30 C20,40 16,48 8,52 Z" fill="#6aa043" stroke-width="3"/>
+    <path d="M8,52 C10,36 24,32 30,26 C30,40 20,50 8,52 Z" fill="#83b85a" stroke-width="3"/>
+
+    <!-- body: rough brown tunic -->
+    <path d="M8,292 C10,250 50,224 120,224 C190,224 230,250 232,292 Z" fill="#8a6a44" stroke-width="5"/>
+    <path d="M168,230 C204,240 226,262 230,292 L188,292 C188,266 180,246 168,230 Z" fill="#6e522f" stroke="none"/>
+    <path d="M70,240 L76,248 M150,244 L144,252 M100,268 L108,272" fill="none" stroke-width="2.5"/>
+    <path d="M88,262 L104,262 L104,276 L88,276 Z" fill="#b08a5a" stroke-width="2.5"/>
+    <path d="M90,266 L102,266" fill="none" stroke-width="1.8"/>
+    <!-- rope belt across -->
+    <path d="M40,236 C90,262 150,282 196,292" fill="none" stroke="#2b2118" stroke-width="10"/>
+    <path d="M40,236 C90,262 150,282 196,292" fill="none" stroke="#c9a66b" stroke-width="5"/>
+
+    <!-- ears -->
+    <ellipse cx="42" cy="132" rx="16" ry="25" fill="#d9a877" stroke-width="4.5"/>
+    <path d="M42,118 C36,124 36,140 44,146" fill="none" stroke="#b8865a" stroke-width="4"/>
+    <ellipse cx="198" cy="132" rx="16" ry="25" fill="#d9a877" stroke-width="4.5"/>
+    <path d="M198,118 C204,124 204,140 196,146" fill="none" stroke="#b8865a" stroke-width="4"/>
+
+    <!-- enormous bald head -->
+    <path d="M44,112 C44,50 80,20 120,20 C160,20 196,50 196,112 C200,170 180,214 120,222 C60,214 40,170 44,112 Z" fill="#e2b585" stroke-width="5"/>
+    <path d="M166,40 C188,60 196,90 196,112 C198,168 178,212 128,222 C164,204 180,170 180,120 C180,90 176,62 166,40 Z" fill="#c8966a" stroke="none"/>
+    <path d="M72,56 C84,40 100,32 114,30" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.7"/>
+    <ellipse cx="66" cy="74" rx="4" ry="6" fill="#ffffff" stroke="none" opacity="0.7"/>
+    <!-- a few hairs -->
+    <path d="M112,22 C108,14 116,12 112,6 M124,21 C128,14 122,12 128,7 M100,24 C94,18 98,14 92,12" fill="none" stroke-width="2.5"/>
+    <!-- forehead wrinkles -->
+    <path d="M92,74 C104,68 136,68 148,74 M98,86 C110,82 130,82 142,86" fill="none" stroke="#a8764a" stroke-width="3"/>
+
+    <!-- tiny eyes, raised brows -->
+    <path d="M86,100 C92,94 100,94 106,98 M134,98 C140,94 148,94 154,100" fill="none" stroke-width="4"/>
+    <circle cx="97" cy="112" r="5.5" fill="#2b2118" stroke="none"/>
+    <circle cx="95" cy="110" r="1.8" fill="#ffffff" stroke="none"/>
+    <circle cx="143" cy="112" r="5.5" fill="#2b2118" stroke="none"/>
+    <circle cx="141" cy="110" r="1.8" fill="#ffffff" stroke="none"/>
+    <!-- rosy cheeks -->
+    <ellipse cx="72" cy="146" rx="16" ry="10" fill="#e99474" stroke="none" opacity="0.8"/>
+    <ellipse cx="168" cy="146" rx="16" ry="10" fill="#e99474" stroke="none" opacity="0.8"/>
+
+    <!-- scruffy beard -->
+    <path d="M50,160 C46,196 66,232 92,244 L98,262 L108,248 L118,268 L128,248 L140,262 L146,244 C174,232 196,196 190,160 C184,190 170,206 154,214 C134,222 106,222 86,214 C70,206 56,190 50,160 Z" fill="#7a5230" stroke-width="4.5"/>
+    <path d="M170,198 C162,220 152,236 146,244 L140,262 L136,246 C150,232 162,216 170,198 Z" fill="#5e3e22" stroke="none"/>
+    <path d="M66,196 L72,206 M80,214 L82,226 M160,206 L156,216 M62,180 L66,188 M176,186 L172,194" fill="none" stroke-width="2.5"/>
+    <!-- stubble moustache -->
+    <path d="M84,166 C96,158 112,160 120,166 C128,160 144,158 156,166 C146,172 130,172 120,170 C110,172 94,172 84,166 Z" fill="#7a5230" stroke-width="3.5"/>
+
+    <!-- big happy grin with gap teeth -->
+    <path d="M72,170 C92,178 148,178 168,170 C166,200 146,220 120,220 C94,220 74,200 72,170 Z" fill="#5a1e14" stroke-width="4.5"/>
+    <path d="M96,206 C104,198 136,198 144,206 C136,216 104,216 96,206 Z" fill="#e07a6a" stroke="none"/>
+    <path d="M102,175 L116,176 L115,194 L104,193 Z M124,176 L138,175 L136,193 L125,194 Z" fill="#fff4d6" stroke-width="2.5"/>
+    <path d="M148,174 L158,172 L156,184 L150,184 Z" fill="#fff4d6" stroke-width="2.5"/>
+    <path d="M84,174 L90,175 L90,182 L86,182 Z" fill="#fff4d6" stroke-width="2"/>
+
+    <!-- bulbous nose -->
+    <path d="M104,124 C98,128 94,150 104,158 C112,166 128,166 136,158 C146,150 142,128 136,124 C130,118 110,118 104,124 Z" fill="#e8a47a" stroke-width="4.5"/>
+    <path d="M136,128 C142,138 142,152 134,160 C130,164 122,166 116,165 C130,158 136,144 136,128 Z" fill="#c8866a" stroke="none"/>
+    <ellipse cx="112" cy="132" rx="5" ry="4" fill="#ffffff" stroke="none" opacity="0.8"/>
+    <path d="M110,156 C112,160 116,160 116,158 M124,158 C124,160 128,160 130,156" fill="none" stroke-width="2.5"/>
+
+    <!-- fist gripping club -->
+    <path d="M14,246 C8,258 12,276 28,282 C44,286 58,276 56,262 C54,248 42,240 28,240 C22,240 16,242 14,246 Z" fill="#e2b585" stroke-width="4.5"/>
+    <path d="M16,254 L52,252 M16,266 L54,264" fill="none" stroke-width="2.5"/>
+
+    <!-- tiny house on the shoulder -->
+    <path d="M182,244 L222,240 L224,276 L184,280 Z" fill="#efe0c0" stroke-width="4"/>
+    <path d="M210,241 L222,240 L224,276 L212,277 Z" fill="#d8c49c" stroke="none"/>
+    <path d="M184,258 L223,255 M196,243 L197,279" fill="none" stroke="#7a5230" stroke-width="2.5"/>
+    <path d="M200,262 L210,261 L211,277 L201,278 Z" fill="#7a5230" stroke-width="2.5"/>
+    <path d="M186,246 L194,245 L194,253 L186,254 Z" fill="#ffd86b" stroke-width="2"/>
+    <path d="M208,226 L208,214 L216,213 L216,234" fill="#8a7a6a" stroke-width="3"/>
+    <path d="M176,248 L200,216 L230,242 Z" fill="#a0442c" stroke-width="4"/>
+    <path d="M200,216 L230,242 L218,243 L198,222 Z" fill="#7e3220" stroke="none"/>
+    <path d="M186,236 L198,222" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.6"/>
+    <circle cx="214" cy="204" r="5" fill="#e6e6e6" stroke-width="2"/>
+    <circle cx="222" cy="194" r="6" fill="#e6e6e6" stroke-width="2"/>
+  </g>
+</svg>

@@ -11,10 +11,9 @@ from reportlab.lib.units import mm
 from reportlab.platypus import NextPageTemplate, PageBreak, Paragraph, Spacer
 
 from ..analysis.cost import cost_model
+from ..pdf_theme import BLOOD_GREEN, BLOOD_RED, today_str
 from ..persistence import db, repository
 from .common import (
-    BLOOD_GREEN,
-    BLOOD_RED,
     SectionMarker,
     alliance_badge,
     build_document,
@@ -25,7 +24,6 @@ from .common import (
     ranked_table,
     section_note,
     subhead,
-    today_str,
 )
 from .cost_common import coef_table
 

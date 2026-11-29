@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" width="240" height="300">
+  <defs>
+    <radialGradient id="nhGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff6b0"/>
+      <stop offset="0.6" stop-color="#ffd23f" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#ffd23f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nhEye" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#b8ffe9"/>
+      <stop offset="1" stop-color="#3fe0b8"/>
+    </radialGradient>
+  </defs>
+  <g stroke="#2b2118" stroke-linejoin="round" stroke-linecap="round">
+    <!-- wispy tail -->
+    <path d="M70 200 C60 240 90 250 80 270 C75 282 95 290 110 284 C120 278 105 268 118 262 C135 256 150 280 168 270 C182 262 160 248 172 238 C182 228 178 210 170 200 Z" fill="#9fe6cf" stroke-width="4.5"/>
+    <path d="M100 240 C110 252 96 262 108 272 M140 240 C150 250 140 258 152 262" fill="none" stroke="#5fb8a0" stroke-width="3"/>
+    <!-- robe body / shoulders -->
+    <path d="M40 150 C30 190 28 215 44 232 L58 222 L66 240 L80 226 L92 246 L106 228 L120 248 L134 228 L148 246 L160 226 L174 240 L182 222 L196 232 C212 215 210 190 200 150 Z" fill="#7fd6bd" stroke-width="4.5"/>
+    <path d="M58 222 L66 240 L80 226 L92 246 L106 228 L120 248 L134 228 L148 246 L160 226 L174 240 L182 222 C170 214 70 214 58 222 Z" fill="#5fb8a0" stroke="none"/>
+    <!-- hood outer -->
+    <path d="M120 14 C70 14 38 60 36 112 C34 150 40 172 52 188 L64 178 L70 196 L84 182 L96 198 L110 184 L120 200 L130 184 L144 198 L156 182 L170 196 L176 178 L188 188 C200 172 206 150 204 112 C202 60 170 14 120 14 Z" fill="#a8eed8" stroke-width="5"/>
+    <!-- hood shade -->
+    <path d="M120 14 C150 18 186 50 192 104 C196 140 190 165 182 182 L188 188 C200 172 206 150 204 112 C202 60 170 14 120 14 Z" fill="#7fd6bd" stroke="none"/>
+    <path d="M78 34 C64 50 54 70 50 92" fill="none" stroke="#ffffff" stroke-width="4" opacity="0.8"/>
+    <path d="M52 150 C56 144 62 148 58 156 C55 160 50 156 52 150 Z" fill="#1d3a36" stroke-width="2.5"/>
+    <path d="M186 60 C190 56 194 62 190 66 C187 68 184 64 186 60 Z" fill="#1d3a36" stroke-width="2.5"/>
+    <!-- hood opening (face shadow) -->
+    <path d="M120 40 C84 40 62 74 62 112 C62 148 86 176 120 176 C154 176 178 148 178 112 C178 74 156 40 120 40 Z" fill="#1d3a36" stroke-width="4.5"/>
+    <path d="M120 52 C92 52 74 80 74 112 C74 120 75 126 77 132 C90 100 150 100 163 132 C165 126 166 120 166 112 C166 80 148 52 120 52 Z" fill="#0f2421" stroke="none"/>
+    <!-- glowing eyes -->
+    <ellipse cx="96" cy="100" rx="17" ry="20" fill="#3fe0b8" opacity="0.35" stroke="none"/>
+    <ellipse cx="144" cy="100" rx="17" ry="20" fill="#3fe0b8" opacity="0.35" stroke="none"/>
+    <path d="M82 94 C84 80 108 80 110 96 C110 112 84 116 82 94 Z" fill="url(#nhEye)" stroke-width="3"/>
+    <path d="M130 96 C132 80 156 80 158 94 C156 116 130 112 130 96 Z" fill="url(#nhEye)" stroke-width="3"/>
+    <ellipse cx="98" cy="96" rx="5" ry="6" fill="#ffffff" stroke="none"/>
+    <ellipse cx="142" cy="96" rx="5" ry="6" fill="#ffffff" stroke="none"/>
+    <!-- sad brows -->
+    <path d="M80 80 C90 72 102 72 110 80" fill="none" stroke="#3fe0b8" stroke-width="3"/>
+    <path d="M130 80 C138 72 150 72 160 80" fill="none" stroke="#3fe0b8" stroke-width="3"/>
+    <!-- wailing mouth -->
+    <path d="M104 130 C102 116 138 116 136 130 C138 152 128 166 120 166 C112 166 102 152 104 130 Z" fill="#05100e" stroke="#3fe0b8" stroke-width="3"/>
+    <path d="M110 154 C114 148 126 148 130 154 C128 162 112 162 110 154 Z" fill="#2e6f62" stroke="none"/>
+    <!-- wail lines -->
+    <path d="M92 140 C86 146 86 152 90 158 M148 140 C154 146 154 152 150 158" fill="none" stroke="#3fe0b8" stroke-width="2.5"/>
+    <!-- chains across chest -->
+    <g fill="none" stroke-width="3">
+      <ellipse cx="58" cy="196" rx="9" ry="6" fill="none" stroke="#2b2118" transform="rotate(20 58 196)"/>
+      <ellipse cx="74" cy="203" rx="9" ry="6" stroke="#2b2118" transform="rotate(20 74 203)"/>
+      <ellipse cx="90" cy="210" rx="9" ry="6" stroke="#2b2118" transform="rotate(20 90 210)"/>
+      <ellipse cx="106" cy="216" rx="9" ry="6" stroke="#2b2118" transform="rotate(15 106 216)"/>
+      <ellipse cx="122" cy="220" rx="9" ry="6" stroke="#2b2118" transform="rotate(5 122 220)"/>
+    </g>
+    <g fill="none" stroke-width="2">
+      <ellipse cx="58" cy="196" rx="7" ry="4" stroke="#b5642e" transform="rotate(20 58 196)"/>
+      <ellipse cx="74" cy="203" rx="7" ry="4" stroke="#b5642e" transform="rotate(20 74 203)"/>
+      <ellipse cx="90" cy="210" rx="7" ry="4" stroke="#b5642e" transform="rotate(20 90 210)"/>
+      <ellipse cx="106" cy="216" rx="7" ry="4" stroke="#b5642e" transform="rotate(15 106 216)"/>
+      <ellipse cx="122" cy="220" rx="7" ry="4" stroke="#b5642e" transform="rotate(5 122 220)"/>
+    </g>
+    <!-- hanging shackle chain -->
+    <path d="M56 200 C50 212 52 224 46 236" fill="none" stroke="#2b2118" stroke-width="5"/>
+    <path d="M56 200 C50 212 52 224 46 236" fill="none" stroke="#b5642e" stroke-width="2.5" stroke-dasharray="5 4"/>
+    <rect x="36" y="234" width="20" height="14" rx="4" fill="#8a4a24" stroke-width="3.5"/>
+    <rect x="40" y="237" width="12" height="4" rx="2" fill="#c8773c" stroke="none"/>
+    <!-- arm sleeve to lantern -->
+    <path d="M168 150 C190 150 212 160 222 180 L214 186 L210 178 L204 190 L198 180 L190 190 C186 176 176 170 164 170 Z" fill="#a8eed8" stroke-width="4"/>
+    <path d="M190 190 L198 180 L204 190 L210 178 L214 186 C208 180 196 182 190 190 Z" fill="#7fd6bd" stroke="none"/>
+    <!-- bony hand gripping ring -->
+    <path d="M190 190 C192 182 212 182 212 192 C212 202 194 204 190 196 Z" fill="#e8f2df" stroke-width="3"/>
+    <path d="M195 202 L195 196 M201 203 L201 197 M207 201 L207 196" fill="none" stroke-width="2.5"/>
+    <path d="M201 196 C190 196 192 208 201 208 C210 208 212 196 201 196" fill="none" stroke-width="3"/>
+    <!-- lantern -->
+    <circle cx="200" cy="238" r="30" fill="url(#nhGlow)" stroke="none"/>
+    <path d="M201 208 L201 210" fill="none" stroke-width="3"/>
+    <path d="M190 212 L210 212 L206 206 L194 206 Z" fill="#6b4a2a" stroke-width="3"/>
+    <path d="M186 214 L214 214 L210 260 L190 260 Z" fill="#ffe27a" stroke-width="4"/>
+    <path d="M204 214 L214 214 L210 260 L202 260 Z" fill="#f2b632" stroke="none"/>
+    <path d="M200 214 L200 260 M187 236 L213 236" fill="none" stroke="#6b4a2a" stroke-width="3"/>
+    <path d="M186 214 L214 214 L210 260 L190 260 Z" fill="none" stroke-width="4"/>
+    <path d="M196 230 C192 222 198 218 200 224 C202 218 208 224 204 230 C202 234 198 234 196 230 Z" fill="#ffffff" stroke="none"/>
+    <path d="M184 260 L216 260 L212 268 L188 268 Z" fill="#6b4a2a" stroke-width="3"/>
+    <!-- floating wisps -->
+    <path d="M24 70 C16 60 24 50 32 56 M214 64 C222 54 230 66 222 72" fill="none" stroke="#7fd6bd" stroke-width="3"/>
+    <circle cx="28" cy="124" r="4" fill="#a8eed8" stroke-width="2"/>
+    <circle cx="214" cy="130" r="3" fill="#a8eed8" stroke-width="2"/>
+  </g>
+</svg>

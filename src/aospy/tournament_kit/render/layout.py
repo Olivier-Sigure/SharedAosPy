@@ -65,6 +65,7 @@ from .theme import (
     _STEEL_LINE,
     _TEXT_STYLE,
 )
+from .unlock_tree import unlock_tree
 
 
 class _PhaseRail(Flowable):
@@ -1066,6 +1067,10 @@ def _sectioned_phase_items(
         abilities = sorted(abilities, key=lambda ab: _CATEGORY_ORDER.index(_ability_category(ab)))
         is_choice = title in _CATEGORY_LABELS_FR.values() and title not in _CAST_SECTIONS.values()
         items.append(_SectionItem(_section_header(title, body_width), title, True, is_choice))
+        # arbre de déverrouillage (Dîme de Sang) sous le titre, cf. `unlock_tree`
+        tree = unlock_tree(abilities, body_width) if is_choice else None
+        if tree is not None:
+            items.append(_SectionItem(tree, title, False, is_choice))
         for row in _pack_section_rows(abilities):
             items.append(_SectionItem(_section_row(row, body_width), title, False, is_choice))
     return items

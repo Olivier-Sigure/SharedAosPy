@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" width="240" height="300">
+  <g stroke="#2b2118" stroke-linejoin="round" stroke-linecap="round">
+    <!-- back hair mass -->
+    <path d="M120 22 C60 20 26 70 30 130 C32 170 20 200 30 236 C40 260 64 250 70 232 C60 210 66 180 74 160 L166 160 C174 180 180 210 170 232 C176 250 200 260 210 236 C220 200 208 170 210 130 C214 70 180 20 120 22 Z" fill="#f06cb4" stroke-width="5"/>
+    <path d="M200 120 C206 160 196 196 206 230 C210 240 200 250 190 246 C200 220 188 180 190 140 Z M40 120 C34 160 44 196 34 230 C32 238 40 248 48 246 C42 220 50 180 50 140 Z" fill="#c94a92" stroke="none"/>
+    <!-- horns -->
+    <path d="M86 50 C66 40 56 24 62 9 C70 26 86 30 102 38 Z" fill="#f3efe6" stroke-width="4"/>
+    <path d="M154 50 C174 40 184 24 178 9 C170 26 154 30 138 38 Z" fill="#f3efe6" stroke-width="4"/>
+    <path d="M70 22 L78 18 M78 34 L86 28 M170 22 L162 18 M162 34 L154 28" fill="none" stroke-width="2.5"/>
+    <!-- shoulders / bust -->
+    <path d="M44 290 C44 236 76 214 120 214 C164 214 196 236 196 290 Z" fill="#b48ae0" stroke-width="5"/>
+    <path d="M150 220 C178 230 192 254 196 290 L170 290 C170 260 164 238 150 220 Z" fill="#9268c4" stroke="none"/>
+    <!-- neck -->
+    <path d="M100 180 L100 222 C110 232 130 232 140 222 L140 180 Z" fill="#c9a8ee" stroke-width="4.5"/>
+    <path d="M128 182 L140 182 L140 222 C136 226 132 228 128 229 Z" fill="#a582d6" stroke="none"/>
+    <!-- gold necklace -->
+    <path d="M78 226 C96 250 144 250 162 226" fill="none" stroke-width="6"/>
+    <path d="M78 226 C96 250 144 250 162 226" fill="none" stroke="#f2c443" stroke-width="3"/>
+    <path d="M112 246 L120 266 L128 246 Z" fill="#f2c443" stroke-width="3"/>
+    <circle cx="120" cy="252" r="4" fill="#e23a8a" stroke-width="2"/>
+    <circle cx="94" cy="240" r="3.5" fill="#f2c443" stroke-width="2"/>
+    <circle cx="146" cy="240" r="3.5" fill="#f2c443" stroke-width="2"/>
+    <!-- face -->
+    <path d="M120 34 C76 34 58 70 60 112 C62 156 88 192 120 192 C152 192 178 156 180 112 C182 70 164 34 120 34 Z" fill="#c9a8ee" stroke-width="5"/>
+    <path d="M150 46 C170 64 176 96 172 126 C168 158 150 182 130 190 C150 176 166 150 168 118 C170 90 162 64 150 46 Z" fill="#a582d6" stroke="none"/>
+    <!-- cheek blush -->
+    <ellipse cx="82" cy="138" rx="12" ry="7" fill="#f08cc4" stroke="none" opacity="0.8"/>
+    <ellipse cx="158" cy="138" rx="12" ry="7" fill="#f08cc4" stroke="none" opacity="0.8"/>
+    <!-- fringe hair -->
+    <path d="M60 104 C58 60 86 26 124 28 C160 30 184 60 180 100 C170 80 160 66 146 60 C142 74 128 82 114 82 C120 74 120 66 116 60 C104 74 84 86 60 104 Z" fill="#f06cb4" stroke-width="5"/>
+    <path d="M90 44 C110 34 138 34 156 46" fill="none" stroke="#ffc2e4" stroke-width="4"/>
+    <!-- eyes: big, half-lidded, lashes -->
+    <path d="M74 118 C76 100 108 98 110 118 C106 132 78 132 74 118 Z" fill="#ffffff" stroke-width="3.5"/>
+    <path d="M130 118 C132 98 164 100 166 118 C162 132 134 132 130 118 Z" fill="#ffffff" stroke-width="3.5"/>
+    <circle cx="94" cy="118" r="9" fill="#7a2fb0" stroke-width="2"/>
+    <circle cx="146" cy="118" r="9" fill="#7a2fb0" stroke-width="2"/>
+    <circle cx="94" cy="118" r="4" fill="#2b2118" stroke="none"/>
+    <circle cx="146" cy="118" r="4" fill="#2b2118" stroke="none"/>
+    <circle cx="97" cy="114" r="2.5" fill="#ffffff" stroke="none"/>
+    <circle cx="149" cy="114" r="2.5" fill="#ffffff" stroke="none"/>
+    <!-- heavy eyelids with eyeshadow -->
+    <path d="M72 116 C74 96 110 94 112 116 C102 108 84 108 72 116 Z" fill="#8f4fd1" stroke-width="3.5"/>
+    <path d="M128 116 C130 94 166 96 168 116 C156 108 138 108 128 116 Z" fill="#8f4fd1" stroke-width="3.5"/>
+    <path d="M72 116 L62 108 M76 110 L68 100 M82 106 L78 96 M168 116 L178 108 M164 110 L172 100 M158 106 L162 96" fill="none" stroke-width="3"/>
+    <!-- arched brows -->
+    <path d="M72 92 C84 80 100 82 108 90" fill="none" stroke-width="3.5"/>
+    <path d="M132 90 C140 82 156 80 168 92" fill="none" stroke-width="3.5"/>
+    <!-- nose -->
+    <path d="M120 128 C118 140 116 146 122 148" fill="none" stroke-width="3"/>
+    <!-- pouting lips -->
+    <path d="M98 164 C104 154 114 152 120 158 C126 152 136 154 142 164 C134 178 106 178 98 164 Z" fill="#e2207a" stroke-width="4"/>
+    <path d="M98 164 C110 166 130 166 142 164" fill="none" stroke-width="3"/>
+    <path d="M106 160 C110 157 114 157 116 159" fill="none" stroke="#ff9cc8" stroke-width="3"/>
+    <path d="M112 171 C118 173 124 173 128 171" fill="none" stroke="#ff9cc8" stroke-width="3"/>
+    <!-- beauty mark -->
+    <circle cx="146" cy="156" r="2.5" fill="#2b2118" stroke="none"/>
+    <!-- earrings -->
+    <circle cx="60" cy="136" r="5" fill="#f2c443" stroke-width="2.5"/>
+    <path d="M60 141 L54 158 L66 158 Z" fill="#f2c443" stroke-width="2.5"/>
+    <circle cx="180" cy="136" r="5" fill="#f2c443" stroke-width="2.5"/>
+    <path d="M180 141 L174 158 L186 158 Z" fill="#f2c443" stroke-width="2.5"/>
+    <!-- crab claw (left) -->
+    <path d="M62 290 C54 272 46 258 40 240 L62 232 C66 248 74 264 86 282 Z" fill="#b48ae0" stroke-width="4"/>
+    <ellipse cx="46" cy="210" rx="28" ry="32" fill="#f2a7d8" stroke-width="4.5"/>
+    <path d="M30 192 C24 210 30 232 46 240 C30 240 18 226 18 210 C18 202 22 196 30 192 Z" fill="#d97fbb" stroke="none"/>
+    <path d="M28 196 C10 166 16 128 46 112 C52 136 50 160 60 182 Z" fill="#f2a7d8" stroke-width="4.5"/>
+    <path d="M24 172 C22 152 30 132 42 122" fill="none" stroke="#ffffff" stroke-width="3"/>
+    <path d="M60 182 C54 170 52 150 46 112 M52 152 L44 156 M56 168 L48 172 M50 136 L42 138" fill="none" stroke-width="2.5"/>
+    <path d="M60 186 C64 168 74 152 88 142 C92 160 86 180 74 196 Z" fill="#f2a7d8" stroke-width="4.5"/>
+    <path d="M64 178 L72 180 M70 164 L78 168" fill="none" stroke-width="2.5"/>
+    <path d="M34 222 L40 218 M36 232 L44 228" fill="none" stroke-width="2.5"/>
+    <!-- right hand with mirror -->
+    <path d="M182 290 C186 272 192 258 198 248 L214 256 C208 268 204 280 204 290 Z" fill="#b48ae0" stroke-width="4"/>
+    <path d="M200 236 C210 232 220 238 220 248 C218 258 206 262 198 256 C194 250 194 240 200 236 Z" fill="#c9a8ee" stroke-width="3.5"/>
+    <path d="M206 240 L214 210" fill="none" stroke-width="8"/>
+    <path d="M206 240 L214 210" fill="none" stroke="#f2c443" stroke-width="4"/>
+    <ellipse cx="218" cy="186" rx="18" ry="24" fill="#f2c443" stroke-width="4.5"/>
+    <ellipse cx="218" cy="186" rx="12" ry="18" fill="#cdeefc" stroke-width="2.5"/>
+    <path d="M212 176 L222 168 M212 186 L226 174" fill="none" stroke="#ffffff" stroke-width="3"/>
+    <!-- sparkles -->
+    <path d="M196 70 L200 80 L210 84 L200 88 L196 98 L192 88 L182 84 L192 80 Z" fill="#ffd8f0" stroke-width="2.5"/>
+    <path d="M26 92 L28 98 L34 100 L28 102 L26 108 L24 102 L18 100 L24 98 Z" fill="#ffd8f0" stroke-width="2"/>
+  </g>
+</svg>

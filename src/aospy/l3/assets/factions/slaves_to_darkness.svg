@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" width="240" height="300">
+  <defs>
+    <radialGradient id="eyeglow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ff5a3a" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ff2a1a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g stroke="#2b2118" stroke-linejoin="round" stroke-linecap="round">
+    <!-- tattered red cape behind -->
+    <path d="M40 200 C30 240 26 270 22 292 L218 292 C214 270 210 240 200 200 Z" fill="#8e1c1c" stroke-width="5"/>
+    <!-- chest plate -->
+    <path d="M66 200 C70 180 92 172 120 172 C148 172 170 180 174 200 L178 292 L62 292 Z" fill="#33363d" stroke-width="5"/>
+    <path d="M120 176 L120 292" fill="none" stroke-width="3"/>
+    <path d="M124 180 C150 180 168 188 170 204 L174 292 L150 292 C156 250 146 210 124 190 Z" fill="#23252b" stroke="none"/>
+    <!-- brass chest emblem: horned skull -->
+    <path d="M100 222 C90 216 86 204 90 196 C94 206 100 212 108 214 Z" fill="#e9dcc0" stroke-width="3"/>
+    <path d="M140 222 C150 216 154 204 150 196 C146 206 140 212 132 214 Z" fill="#e9dcc0" stroke-width="3"/>
+    <path d="M100 232 C100 218 110 210 120 210 C130 210 140 218 140 232 C140 240 136 244 132 246 L132 256 L108 256 L108 246 C104 244 100 240 100 232 Z" fill="#c8963a" stroke-width="4"/>
+    <path d="M106 230 C106 224 116 224 116 232 C114 236 108 236 106 230 Z" fill="#e23b2e" stroke-width="2.5"/>
+    <path d="M134 230 C134 224 124 224 124 232 C126 236 132 236 134 230 Z" fill="#e23b2e" stroke-width="2.5"/>
+    <path d="M120 238 L117 244 L123 244 Z" fill="#2b2118" stroke-width="1.5"/>
+    <path d="M114 248 L114 256 M120 248 L120 256 M126 248 L126 256" fill="none" stroke-width="2"/>
+    <path d="M72 272 L168 272" fill="none" stroke="#c8963a" stroke-width="6"/>
+    <path d="M72 272 L168 272" fill="none" stroke-width="1.5"/>
+    <!-- left pauldron with spikes -->
+    <path d="M30 164 L22 118 L46 150 Z" fill="#8a8f98" stroke-width="4"/>
+    <path d="M52 150 L54 100 L70 146 Z" fill="#8a8f98" stroke-width="4"/>
+    <path d="M14 218 C8 186 26 154 60 150 C84 148 96 166 92 190 C88 214 70 228 46 230 C30 232 18 228 14 218 Z" fill="#33363d" stroke-width="5"/>
+    <path d="M16 214 C22 196 40 182 64 184 C80 186 90 192 92 190 C88 214 70 228 46 230 C30 232 18 228 16 214 Z" fill="#23252b" stroke="none"/>
+    <path d="M14 218 C8 186 26 154 60 150 C84 148 96 166 92 190" fill="none" stroke="#c8963a" stroke-width="5"/>
+    <path d="M40 166 C50 160 64 158 74 162" fill="none" stroke="#c9ccd4" stroke-width="3"/>
+    <!-- right pauldron with spikes -->
+    <path d="M210 164 L218 118 L194 150 Z" fill="#8a8f98" stroke-width="4"/>
+    <path d="M188 150 L186 100 L170 146 Z" fill="#8a8f98" stroke-width="4"/>
+    <path d="M226 218 C232 186 214 154 180 150 C156 148 144 166 148 190 C152 214 170 228 194 230 C210 232 222 228 226 218 Z" fill="#33363d" stroke-width="5"/>
+    <path d="M224 214 C218 196 200 182 176 184 C160 186 150 192 148 190 C152 214 170 228 194 230 C210 232 222 228 224 214 Z" fill="#23252b" stroke="none"/>
+    <path d="M226 218 C232 186 214 154 180 150 C156 148 144 166 148 190" fill="none" stroke="#c8963a" stroke-width="5"/>
+    <path d="M166 162 C176 158 190 158 200 164" fill="none" stroke="#c9ccd4" stroke-width="3"/>
+    <!-- horns -->
+    <path d="M70 72 C40 64 20 40 22 10 C34 30 52 40 78 46 Z" fill="#e9dcc0" stroke-width="5"/>
+    <path d="M28 30 C40 42 56 48 76 52 L72 64 C50 60 34 48 28 30 Z" fill="#c9b994" stroke="none"/>
+    <path d="M40 36 L46 50 M54 42 L58 56" fill="none" stroke-width="2.5"/>
+    <path d="M170 72 C200 64 220 40 218 10 C206 30 188 40 162 46 Z" fill="#e9dcc0" stroke-width="5"/>
+    <path d="M212 30 C200 42 184 48 164 52 L168 64 C190 60 206 48 212 30 Z" fill="#c9b994" stroke="none"/>
+    <path d="M200 36 L194 50 M186 42 L182 56" fill="none" stroke-width="2.5"/>
+    <!-- helm -->
+    <path d="M60 90 C58 52 86 30 120 30 C154 30 182 52 180 90 L180 140 C180 166 156 184 120 186 C84 184 60 166 60 140 Z" fill="#33363d" stroke-width="5"/>
+    <path d="M64 96 C66 140 80 170 104 182 C84 180 62 166 60 140 Z" fill="#23252b" stroke="none"/>
+    <path d="M150 140 C160 120 176 110 180 110 L180 140 C180 162 162 178 140 184 C150 170 152 156 150 140 Z" fill="#23252b" stroke="none"/>
+    <!-- crest spikes on top -->
+    <path d="M100 36 L106 12 L114 32 Z" fill="#8a8f98" stroke-width="3.5"/>
+    <path d="M114 32 L120 4 L126 32 Z" fill="#8a8f98" stroke-width="3.5"/>
+    <path d="M126 32 L134 12 L140 36 Z" fill="#8a8f98" stroke-width="3.5"/>
+    <!-- brass helm rim -->
+    <path d="M60 90 C58 52 86 30 120 30 C154 30 182 52 180 90" fill="none" stroke="#c8963a" stroke-width="5"/>
+    <path d="M120 30 L120 86" fill="none" stroke="#c8963a" stroke-width="7"/>
+    <path d="M120 30 L120 86" fill="none" stroke-width="2"/>
+    <path d="M80 50 C90 42 102 38 110 38" fill="none" stroke="#c9ccd4" stroke-width="4"/>
+    <!-- eye slit glow -->
+    <ellipse cx="120" cy="104" rx="72" ry="30" fill="url(#eyeglow)" stroke="none"/>
+    <!-- angry eye slit (V shape) -->
+    <path d="M72 92 L116 110 L120 104 L124 110 L168 92 L166 112 L124 124 L116 124 L74 112 Z" fill="#1a1414" stroke-width="4.5"/>
+    <path d="M82 100 L112 112 L110 118 L84 108 Z" fill="#ff3b22" stroke="none"/>
+    <path d="M158 100 L128 112 L130 118 L156 108 Z" fill="#ff3b22" stroke="none"/>
+    <circle cx="98" cy="108" r="4" fill="#ffe07a" stroke="none"/>
+    <circle cx="142" cy="108" r="4" fill="#ffe07a" stroke="none"/>
+    <!-- brass fanged faceplate -->
+    <path d="M78 134 C92 128 148 128 162 134 C160 160 144 176 120 178 C96 176 80 160 78 134 Z" fill="#c8963a" stroke-width="4.5"/>
+    <path d="M84 150 C96 168 144 168 156 150 C152 166 138 176 120 178 C102 176 88 166 84 150 Z" fill="#9a6e24" stroke="none"/>
+    <path d="M88 140 C100 136 140 136 152 140 L146 158 C134 164 106 164 94 158 Z" fill="#1a1414" stroke-width="3"/>
+    <path d="M92 140 L98 152 L104 138 L110 154 L116 137 L120 156 L124 137 L130 154 L136 138 L142 152 L148 140 Z" fill="#f2ecd8" stroke-width="2.5"/>
+    <path d="M100 160 L106 150 L112 161 M128 161 L134 150 L140 160" fill="#f2ecd8" stroke-width="2.5"/>
+    <path d="M90 134 C100 131 110 130 116 130" fill="none" stroke="#f2d692" stroke-width="3"/>
+    <!-- rivets -->
+    <circle cx="72" cy="128" r="3.5" fill="#c8963a" stroke-width="2"/>
+    <circle cx="168" cy="128" r="3.5" fill="#c8963a" stroke-width="2"/>
+    <circle cx="70" cy="80" r="3.5" fill="#c8963a" stroke-width="2"/>
+    <circle cx="170" cy="80" r="3.5" fill="#c8963a" stroke-width="2"/>
+    <!-- gorget -->
+    <path d="M86 182 C100 192 140 192 154 182 L158 196 C140 206 100 206 82 196 Z" fill="#c8963a" stroke-width="4"/>
+  </g>
+</svg>

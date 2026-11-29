@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" width="240" height="300">
+  <g stroke="#2b2118" stroke-linejoin="round" stroke-linecap="round">
+    <!-- high collar (outside black, inside crimson), behind the head -->
+    <path d="M32 262 C14 190 8 120 14 44 C44 80 62 120 74 160 L166 160 C178 120 196 80 226 44 C232 120 226 190 208 262 Z" fill="#1d1a24" stroke-width="5"/>
+    <path d="M42 252 C28 190 24 128 28 72 C52 104 64 136 74 172 L166 172 C176 136 188 104 212 72 C216 128 212 190 198 252 Z" fill="#b3162a" stroke-width="4"/>
+    <path d="M44 230 C34 180 32 130 34 92 C50 118 60 144 68 176 Z" fill="#7d0f1e" stroke="none"/>
+    <path d="M196 230 C206 180 208 130 206 92 C190 118 180 144 172 176 Z" fill="#7d0f1e" stroke="none"/>
+    <!-- cape / shoulders -->
+    <path d="M10 292 C12 250 30 218 72 204 L168 204 C210 218 228 250 230 292 Z" fill="#26222e" stroke-width="5"/>
+    <path d="M168 208 C200 222 218 252 220 292 L196 292 C196 258 186 230 168 208 Z" fill="#14121a" stroke="none"/>
+    <path d="M40 240 C46 230 54 222 64 216" fill="none" stroke="#4a4458" stroke-width="4"/>
+    <!-- shirt / jabot -->
+    <path d="M92 204 L120 292 L148 204 Z" fill="#efe9f2" stroke-width="4"/>
+    <path d="M104 214 C112 222 128 222 136 214 M108 232 C114 240 126 240 132 232 M112 250 C116 256 124 256 128 250" fill="none" stroke="#b7aec0" stroke-width="3"/>
+    <!-- lapels crimson -->
+    <path d="M72 204 L92 204 L116 292 L86 292 C82 260 76 230 72 204 Z" fill="#b3162a" stroke-width="4"/>
+    <path d="M168 204 L148 204 L124 292 L154 292 C158 260 164 230 168 204 Z" fill="#8f1222" stroke-width="4"/>
+    <!-- gem brooch -->
+    <path d="M120 216 L132 230 L120 246 L108 230 Z" fill="#e8c34a" stroke-width="3"/>
+    <path d="M120 222 L127 230 L120 240 L113 230 Z" fill="#d8233a" stroke-width="2"/>
+    <!-- neck -->
+    <path d="M100 180 L100 208 C110 214 130 214 140 208 L140 180 Z" fill="#a9b6c6" stroke-width="4"/>
+    <!-- ears -->
+    <path d="M58 116 C40 100 26 84 18 70 C30 72 52 86 66 102 C70 118 66 128 58 116 Z" fill="#c6d1de" stroke-width="4"/>
+    <path d="M182 116 C200 100 214 84 222 70 C210 72 188 86 174 102 C170 118 174 128 182 116 Z" fill="#a9b6c6" stroke-width="4"/>
+    <path d="M32 80 C42 88 52 96 60 106" fill="none" stroke="#8f9cae" stroke-width="3"/>
+    <path d="M208 80 C198 88 188 96 180 106" fill="none" stroke="#7c8899" stroke-width="3"/>
+    <!-- head -->
+    <path d="M120 40 C162 40 184 70 182 112 C180 150 160 192 120 194 C80 192 60 150 58 112 C56 70 78 40 120 40 Z" fill="#c6d1de" stroke-width="5"/>
+    <path d="M170 90 C178 120 174 160 146 186 C136 192 128 194 120 194 C150 176 168 140 170 90 Z" fill="#a3b0c2" stroke="none"/>
+    <!-- slicked hair with widow's peak -->
+    <path d="M58 104 C52 60 82 30 120 30 C158 30 188 60 182 104 C176 84 166 70 150 64 C140 74 130 84 120 98 C110 84 100 74 90 64 C74 70 64 84 58 104 Z" fill="#17151d" stroke-width="5"/>
+    <path d="M78 52 C94 40 112 36 130 38" fill="none" stroke="#5a5470" stroke-width="4"/>
+    <path d="M140 42 C156 46 168 54 174 66" fill="none" stroke="#3a3548" stroke-width="3"/>
+    <!-- smug brows -->
+    <path d="M76 108 C86 98 100 98 110 108" fill="none" stroke-width="6"/>
+    <path d="M130 110 C142 96 156 94 166 100" fill="none" stroke-width="6"/>
+    <!-- eyes: half-lidded, red -->
+    <path d="M78 124 C84 114 104 114 108 124 C102 132 84 132 78 124 Z" fill="#fff6e8" stroke-width="3.5"/>
+    <path d="M132 124 C138 114 158 114 164 124 C158 132 138 132 132 124 Z" fill="#fff6e8" stroke-width="3.5"/>
+    <circle cx="96" cy="124" r="6" fill="#d8233a" stroke="none"/>
+    <circle cx="150" cy="124" r="6" fill="#d8233a" stroke="none"/>
+    <circle cx="97" cy="124" r="2.5" fill="#2b0a10" stroke="none"/>
+    <circle cx="151" cy="124" r="2.5" fill="#2b0a10" stroke="none"/>
+    <path d="M78 122 C86 116 102 116 108 122" fill="#a3b0c2" stroke-width="3.5"/>
+    <path d="M132 122 C140 116 158 116 164 122" fill="#a3b0c2" stroke-width="3.5"/>
+    <circle cx="93" cy="126" r="1.6" fill="#ffffff" stroke="none"/>
+    <circle cx="147" cy="126" r="1.6" fill="#ffffff" stroke="none"/>
+    <!-- eye bags -->
+    <path d="M84 136 C90 140 100 140 106 136 M136 136 C142 140 152 140 160 136" fill="none" stroke="#8f9cae" stroke-width="2.5"/>
+    <!-- long pointy nose -->
+    <path d="M120 118 C118 130 112 142 110 148 C116 152 124 152 128 148" fill="none" stroke-width="3.5"/>
+    <!-- smirk mouth with fangs -->
+    <path d="M90 160 C104 168 132 170 156 154 C150 170 136 178 120 178 C104 178 94 170 90 160 Z" fill="#5a0d18" stroke-width="4"/>
+    <path d="M100 164 L104 184 L110 166 Z" fill="#ffffff" stroke-width="2.5"/>
+    <path d="M136 166 L142 186 L148 162 Z" fill="#ffffff" stroke-width="2.5"/>
+    <path d="M152 152 C158 150 162 152 164 156" fill="none" stroke-width="3"/>
+    <!-- chin and cheek lines -->
+    <path d="M70 146 C74 156 80 162 86 164" fill="none" stroke="#8f9cae" stroke-width="3"/>
+    <path d="M112 188 C118 190 124 190 128 188" fill="none" stroke="#8f9cae" stroke-width="2.5"/>
+    <!-- highlights -->
+    <path d="M86 58 C96 52 106 50 114 50" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.7"/>
+    <path d="M66 96 C66 86 70 78 74 72" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.6"/>
+    <!-- blood drop on fang -->
+    <path d="M142 188 C140 194 144 198 146 194 C147 191 144 190 142 188 Z" fill="#d8233a" stroke-width="2"/>
+  </g>
+</svg>

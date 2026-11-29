@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" width="240" height="300">
+  <g stroke="#2b2118" stroke-linejoin="round" stroke-linecap="round">
+    <!-- body: dull red cloth -->
+    <path d="M14,292 C18,240 58,212 120,212 C182,212 222,240 226,292 Z" fill="#8e3b2f" stroke-width="5"/>
+    <path d="M160,218 C196,230 218,254 222,292 L176,292 C178,262 172,236 160,218 Z" fill="#6c2a21" stroke="none"/>
+    <path d="M120,214 L106,292 M120,214 L140,292" fill="none" stroke-width="3"/>
+    <path d="M96,232 L104,240 M148,236 L140,246" fill="none" stroke-width="2.5"/>
+    <!-- leather strap -->
+    <path d="M46,236 C90,250 140,270 176,292 L156,292 C124,274 84,258 40,246 Z" fill="#6b4a2b" stroke-width="3.5"/>
+    <rect x="96" y="252" width="16" height="14" rx="2" transform="rotate(20 104 259)" fill="#a8a28a" stroke-width="2.5"/>
+    <!-- swamp moss on shoulders -->
+    <path d="M150,220 C160,210 176,214 184,222 C196,220 210,228 210,240 C200,236 196,244 188,240 C182,248 172,240 166,244 C160,236 152,236 150,220 Z" fill="#6f7f3a" stroke-width="3"/>
+    <path d="M176,240 L174,256 M190,240 L192,252 M162,242 L160,250" fill="none" stroke="#4f5c26" stroke-width="3"/>
+    <path d="M30,240 C34,226 50,218 64,222 C72,216 86,218 90,226 C80,232 74,238 66,236 C58,244 46,240 40,246 C36,244 32,244 30,240 Z" fill="#6f7f3a" stroke-width="3"/>
+
+    <!-- ears (tall pointy) -->
+    <path d="M70,128 C50,110 22,80 6,58 C22,96 40,140 70,160 Z" fill="#8a9a5b" stroke-width="4"/>
+    <path d="M62,134 C46,118 30,98 20,84 C32,112 46,138 64,150 Z" fill="#6c7b42" stroke="none"/>
+    <path d="M24,84 L32,90" fill="none" stroke-width="2.5"/>
+    <path d="M170,128 C190,110 218,80 234,58 C218,96 200,140 170,160 Z" fill="#8a9a5b" stroke-width="4"/>
+    <path d="M178,134 C194,118 210,98 220,84 C208,112 194,138 176,150 Z" fill="#6c7b42" stroke="none"/>
+    <circle cx="206" cy="104" r="5" fill="none" stroke="#b08a4a" stroke-width="3"/>
+
+    <!-- head -->
+    <path d="M64,118 C64,90 90,82 120,82 C150,82 178,92 176,122 C174,166 156,202 116,230 C82,208 64,166 64,118 Z" fill="#8a9a5b" stroke-width="5"/>
+    <path d="M158,96 C172,106 176,116 176,122 C174,166 156,202 116,230 C140,204 158,170 160,130 C160,116 160,104 158,96 Z" fill="#6c7b42" stroke="none"/>
+    <!-- warts -->
+    <circle cx="80" cy="160" r="4" fill="#6c7b42" stroke-width="2"/>
+    <circle cx="150" cy="152" r="3" fill="#6c7b42" stroke-width="2"/>
+
+    <!-- crude pointy hat -->
+    <path d="M74,104 C88,74 102,38 128,14 C136,10 150,12 158,22 C150,22 142,22 138,28 C144,56 156,80 168,102 Z" fill="#6b4a2b" stroke-width="5"/>
+    <path d="M132,30 C140,56 150,80 168,102 L148,104 C142,80 136,54 132,30 Z" fill="#53381f" stroke="none"/>
+    <path d="M98,68 L120,62 L122,80 L100,84 Z" fill="#9b7a4a" stroke-width="2.5"/>
+    <path d="M102,72 L118,70 M104,78 L118,75" fill="none" stroke-width="1.8"/>
+    <path d="M104,44 C110,36 116,30 120,26" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.6"/>
+    <!-- hat brim -->
+    <path d="M44,104 C70,90 172,88 198,102 C196,114 176,114 158,112 C130,110 100,112 80,116 C64,118 46,114 44,104 Z" fill="#7d5733" stroke-width="5"/>
+    <path d="M60,112 C80,108 160,104 194,108" fill="none" stroke="#53381f" stroke-width="3"/>
+    <!-- moss hanging from brim -->
+    <path d="M54,112 C56,122 52,130 58,136 C62,128 62,120 64,114 Z" fill="#6f7f3a" stroke-width="2.5"/>
+    <path d="M176,112 C176,124 180,130 176,138 C186,132 186,122 186,112 Z" fill="#6f7f3a" stroke-width="2.5"/>
+    <!-- feather -->
+    <path d="M164,96 C176,74 192,62 206,58 C198,72 186,86 168,100 Z" fill="#8e3b2f" stroke-width="3"/>
+
+    <!-- scheming brows -->
+    <path d="M74,124 C86,120 100,124 110,132" fill="none" stroke-width="5"/>
+    <path d="M168,116 C156,116 142,120 132,128" fill="none" stroke-width="5"/>
+    <!-- narrow eyes -->
+    <path d="M76,134 C86,126 102,128 110,138 C100,142 86,142 76,134 Z" fill="#e8d34a" stroke-width="3.5"/>
+    <path d="M94,130 L96,140" fill="none" stroke-width="3.5"/>
+    <path d="M76,134 C86,128 102,130 110,138" fill="none" stroke-width="3"/>
+    <path d="M132,134 C140,124 156,122 166,128 C158,138 144,140 132,134 Z" fill="#e8d34a" stroke-width="3.5"/>
+    <path d="M146,126 L148,136" fill="none" stroke-width="3.5"/>
+    <!-- heavy lids -->
+    <path d="M74,130 C86,122 104,124 112,136 C102,128 88,128 76,134 Z" fill="#6c7b42" stroke-width="2.5"/>
+    <path d="M130,132 C140,120 158,118 168,126 C156,124 142,126 132,134 Z" fill="#6c7b42" stroke-width="2.5"/>
+
+    <!-- long hooked nose -->
+    <path d="M110,134 C118,132 128,140 136,152 C146,166 156,180 164,190 C166,196 160,200 152,198 C142,196 132,192 124,186 C118,180 112,176 108,170 C104,158 104,144 110,134 Z" fill="#94a564" stroke-width="4.5"/>
+    <path d="M136,156 C146,168 156,182 164,190 C166,196 160,200 152,198 C152,188 144,174 136,156 Z" fill="#6c7b42" stroke="none"/>
+    <path d="M114,144 C116,156 120,166 126,174" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.6"/>
+    <ellipse cx="134" cy="190" rx="4" ry="2.5" fill="#2b2118" stroke="none"/>
+
+    <!-- sly crooked grin -->
+    <path d="M80,176 C90,198 114,212 150,206 C160,204 168,196 172,186 C160,196 146,200 132,200 C112,198 94,190 80,176 Z" fill="#4a1a14" stroke-width="4"/>
+    <!-- snaggle teeth -->
+    <path d="M96,190 L100,206 L106,194 Z" fill="#efe3b8" stroke-width="2.5"/>
+    <path d="M114,198 L116,206 L122,199 Z" fill="#efe3b8" stroke-width="2.5"/>
+    <path d="M150,208 L156,186 L162,204 Z" fill="#efe3b8" stroke-width="2.5"/>
+    <path d="M134,206 L136,198 L142,206 Z" fill="#efe3b8" stroke-width="2.5"/>
+    <path d="M172,186 C176,184 178,180 178,176" fill="none" stroke-width="3.5"/>
+    <path d="M78,176 C76,172 76,168 78,166" fill="none" stroke-width="3"/>
+    <!-- chin stubble -->
+    <path d="M104,218 L106,222 M116,222 L117,226 M126,218 L125,222" fill="none" stroke-width="2.5"/>
+
+    <!-- arm sleeve -->
+    <path d="M18,292 C10,268 14,242 28,224 L68,222 C64,246 62,270 68,292 Z" fill="#8e3b2f" stroke-width="4.5"/>
+    <path d="M52,224 L68,222 C64,246 62,270 68,292 L54,292 C50,268 50,244 52,224 Z" fill="#6c2a21" stroke="none"/>
+    <path d="M24,236 C36,242 54,242 66,236" fill="none" stroke="#6f7f3a" stroke-width="6"/>
+    <!-- poisoned stabba in raised fist -->
+    <path d="M30,180 C28,150 34,118 46,100 C52,120 54,150 50,180 Z" fill="#b9bcae" stroke-width="4"/>
+    <path d="M46,100 C52,120 54,150 50,180 L42,180 C44,150 46,124 46,100 Z" fill="#8f9384" stroke="none"/>
+    <path d="M36,130 C38,148 42,160 44,176" fill="none" stroke="#7ec23a" stroke-width="5"/>
+    <path d="M36,140 C30,148 30,156 34,160 C38,156 38,148 36,140 Z" fill="#8fd640" stroke-width="2.5"/>
+    <path d="M44,182 C42,192 44,198 48,200 C52,196 50,190 44,182 Z" fill="#8fd640" stroke-width="2.5"/>
+    <path d="M22,180 L58,180 L58,188 L22,188 Z" fill="#6b4a2b" stroke-width="3.5"/>
+    <path d="M26,186 C20,198 24,222 34,236 C46,246 64,240 66,226 C68,212 64,196 56,186 Z" fill="#8a9a5b" stroke-width="4.5"/>
+    <path d="M30,198 L58,196 M30,210 L60,208 M32,222 L60,220" fill="none" stroke-width="2.5"/>
+    <path d="M56,226 C62,232 64,238 58,240" fill="none" stroke="#6c7b42" stroke-width="3"/>
+  </g>
+</svg>

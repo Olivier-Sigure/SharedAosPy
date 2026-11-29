@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" width="240" height="300">
+  <defs>
+    <linearGradient id="koBrass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4d27a"/>
+      <stop offset="1" stop-color="#c9952f"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#2b2118" stroke-linejoin="round" stroke-linecap="round">
+    <!-- propeller on back -->
+    <path d="M196 70 L204 112" fill="none" stroke-width="8"/>
+    <path d="M196 70 L204 112" fill="none" stroke="#9a6a2a" stroke-width="4"/>
+    <path d="M196 54 C188 34 196 14 206 14 C214 18 208 40 200 56 Z" fill="#9ec7e6" stroke-width="4"/>
+    <path d="M200 58 C222 52 234 64 230 72 C222 78 206 70 198 62 Z" fill="#9ec7e6" stroke-width="4"/>
+    <path d="M194 60 C176 64 166 76 172 82 C180 86 192 74 196 64 Z" fill="#9ec7e6" stroke-width="4"/>
+    <circle cx="197" cy="60" r="8" fill="url(#koBrass)" stroke-width="3.5"/>
+    <path d="M198 22 C196 30 198 40 200 48" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+    <!-- air tank -->
+    <rect x="30" y="96" width="26" height="70" rx="12" fill="#b8692e" stroke-width="4"/>
+    <rect x="44" y="100" width="10" height="62" rx="5" fill="#8f4f20" stroke="none"/>
+    <rect x="30" y="96" width="26" height="70" rx="12" fill="none" stroke-width="4"/>
+    <path d="M36 104 L36 156" fill="none" stroke="#f0a868" stroke-width="3"/>
+    <rect x="36" y="86" width="14" height="12" rx="3" fill="url(#koBrass)" stroke-width="3"/>
+    <!-- coat / shoulders -->
+    <path d="M44 166 L60 206" fill="none" stroke="#5a3a1e" stroke-width="7"/>
+    <path d="M14 290 C14 236 46 206 90 200 L150 200 C194 206 226 236 226 290 Z" fill="#244a8a" stroke-width="5"/>
+    <path d="M170 212 C200 224 220 250 226 290 L196 290 C194 254 184 228 170 212 Z" fill="#183566" stroke="none"/>
+    <!-- copper pauldrons -->
+    <path d="M14 262 C12 230 30 208 62 204 C74 222 72 248 60 266 C44 272 26 270 14 262 Z" fill="#c8773c" stroke-width="4.5"/>
+    <path d="M226 262 C228 230 210 208 178 204 C166 222 168 248 180 266 C196 272 214 270 226 262 Z" fill="#c8773c" stroke-width="4.5"/>
+    <path d="M196 214 C214 226 222 244 222 260 C214 264 204 266 196 264 C204 248 204 230 196 214 Z" fill="#9a5426" stroke="none"/>
+    <circle cx="36" cy="236" r="3.5" fill="#f4d27a" stroke-width="2"/>
+    <circle cx="50" cy="250" r="3.5" fill="#f4d27a" stroke-width="2"/>
+    <circle cx="204" cy="236" r="3.5" fill="#f4d27a" stroke-width="2"/>
+    <circle cx="190" cy="250" r="3.5" fill="#f4d27a" stroke-width="2"/>
+    <path d="M28 220 C36 212 46 210 54 210" fill="none" stroke="#f0a868" stroke-width="3"/>
+    <!-- ears -->
+    <ellipse cx="58" cy="126" rx="12" ry="16" fill="#f2b98e" stroke-width="4"/>
+    <ellipse cx="182" cy="126" rx="12" ry="16" fill="#f2b98e" stroke-width="4"/>
+    <!-- face -->
+    <path d="M66 100 C66 90 174 90 174 100 L176 150 C176 170 64 170 64 150 Z" fill="#f2b98e" stroke-width="5"/>
+    <path d="M150 96 C166 98 174 100 174 110 L176 150 C174 158 164 162 152 164 C160 140 158 116 150 96 Z" fill="#dd9a6c" stroke="none"/>
+    <!-- helmet dome -->
+    <path d="M56 104 C54 52 84 22 120 22 C156 22 186 52 184 104 Z" fill="url(#koBrass)" stroke-width="5"/>
+    <path d="M150 30 C172 44 184 70 184 104 L162 104 C164 76 160 52 150 30 Z" fill="#b38328" stroke="none"/>
+    <path d="M80 44 C90 34 102 30 112 28" fill="none" stroke="#fff4c8" stroke-width="5"/>
+    <!-- helmet ridge -->
+    <path d="M114 22 L114 104 L126 104 L126 22 Z" fill="#c8773c" stroke-width="3.5"/>
+    <circle cx="120" cy="40" r="2.8" fill="#fff4c8" stroke-width="1.5"/>
+    <circle cx="120" cy="60" r="2.8" fill="#fff4c8" stroke-width="1.5"/>
+    <circle cx="120" cy="80" r="2.8" fill="#fff4c8" stroke-width="1.5"/>
+    <!-- helmet rim -->
+    <rect x="50" y="96" width="140" height="16" rx="7" fill="#c8773c" stroke-width="4.5"/>
+    <g fill="#f4d27a" stroke-width="1.5">
+      <circle cx="62" cy="104" r="3"/><circle cx="80" cy="104" r="3"/><circle cx="98" cy="104" r="3"/>
+      <circle cx="142" cy="104" r="3"/><circle cx="160" cy="104" r="3"/><circle cx="178" cy="104" r="3"/>
+    </g>
+    <!-- goggles strap + lenses -->
+    <path d="M62 76 C80 70 160 70 178 76" fill="none" stroke="#5a3a1e" stroke-width="10"/>
+    <path d="M62 76 C80 70 160 70 178 76" fill="none" stroke="#2b2118" stroke-width="2" opacity="0.6"/>
+    <circle cx="96" cy="76" r="20" fill="url(#koBrass)" stroke-width="4.5"/>
+    <circle cx="144" cy="76" r="20" fill="url(#koBrass)" stroke-width="4.5"/>
+    <circle cx="96" cy="76" r="13" fill="#4fb4c9" stroke-width="3"/>
+    <circle cx="144" cy="76" r="13" fill="#4fb4c9" stroke-width="3"/>
+    <path d="M89 70 C92 66 96 65 100 66 M137 70 C140 66 144 65 148 66" fill="none" stroke="#ffffff" stroke-width="3"/>
+    <rect x="114" y="70" width="12" height="10" rx="3" fill="#c8773c" stroke-width="3"/>
+    <!-- bushy eyebrows -->
+    <path d="M76 122 C82 112 100 110 110 118 C100 120 88 122 76 122 Z" fill="#ffffff" stroke-width="3.5"/>
+    <path d="M164 122 C158 112 140 110 130 118 C140 120 152 122 164 122 Z" fill="#ffffff" stroke-width="3.5"/>
+    <!-- squinting cheerful eyes -->
+    <path d="M84 132 C90 124 100 124 106 132" fill="none" stroke-width="4"/>
+    <path d="M134 132 C140 124 150 124 156 132" fill="none" stroke-width="4"/>
+    <!-- rosy cheeks -->
+    <ellipse cx="80" cy="146" rx="10" ry="6" fill="#ec8a72" stroke="none"/>
+    <ellipse cx="160" cy="146" rx="10" ry="6" fill="#ec8a72" stroke="none"/>
+    <!-- beard -->
+    <path d="M62 140 C52 180 56 216 70 240 L76 268 L92 250 L104 282 L120 258 L136 282 L148 250 L164 268 L170 240 C184 216 188 180 178 140 C168 162 150 166 120 166 C90 166 72 162 62 140 Z" fill="#f6f3ea" stroke-width="5"/>
+    <path d="M178 140 C188 180 184 216 170 240 L164 268 L156 256 C166 232 172 204 170 168 Z" fill="#d6d1c4" stroke="none"/>
+    <path d="M80 190 C84 206 82 222 88 234 M104 200 C106 214 104 228 108 240 M136 200 C134 214 136 228 132 240 M160 190 C156 206 158 222 152 234" fill="none" stroke="#bdb6a6" stroke-width="3"/>
+    <!-- beard braids -->
+    <ellipse cx="96" cy="236" rx="11" ry="9" fill="#f6f3ea" stroke-width="3.5"/>
+    <path d="M90 233 C94 238 99 239 103 237" fill="none" stroke="#bdb6a6" stroke-width="2.5"/>
+    <ellipse cx="96" cy="250" rx="10" ry="9" fill="#f6f3ea" stroke-width="3.5"/>
+    <path d="M90 247 C94 252 99 253 103 251" fill="none" stroke="#bdb6a6" stroke-width="2.5"/>
+    <ellipse cx="96" cy="264" rx="9" ry="9" fill="#f6f3ea" stroke-width="3.5"/>
+    <path d="M90 261 C94 266 99 267 103 265" fill="none" stroke="#bdb6a6" stroke-width="2.5"/>
+    <ellipse cx="96" cy="278" rx="8" ry="9" fill="#f6f3ea" stroke-width="3.5"/>
+    <path d="M90 275 C94 280 99 281 103 279" fill="none" stroke="#bdb6a6" stroke-width="2.5"/>
+    <rect x="86" y="254" width="20" height="8" rx="3" fill="url(#koBrass)" stroke-width="3"/>
+    <path d="M92 286 L96 294 L100 286" fill="#f6f3ea" stroke-width="3"/>
+    <ellipse cx="144" cy="236" rx="11" ry="9" fill="#f6f3ea" stroke-width="3.5"/>
+    <path d="M138 233 C142 238 147 239 151 237" fill="none" stroke="#bdb6a6" stroke-width="2.5"/>
+    <ellipse cx="144" cy="250" rx="10" ry="9" fill="#f6f3ea" stroke-width="3.5"/>
+    <path d="M138 247 C142 252 147 253 151 251" fill="none" stroke="#bdb6a6" stroke-width="2.5"/>
+    <ellipse cx="144" cy="264" rx="9" ry="9" fill="#f6f3ea" stroke-width="3.5"/>
+    <path d="M138 261 C142 266 147 267 151 265" fill="none" stroke="#bdb6a6" stroke-width="2.5"/>
+    <ellipse cx="144" cy="278" rx="8" ry="9" fill="#f6f3ea" stroke-width="3.5"/>
+    <path d="M138 275 C142 280 147 281 151 279" fill="none" stroke="#bdb6a6" stroke-width="2.5"/>
+    <rect x="134" y="254" width="20" height="8" rx="3" fill="url(#koBrass)" stroke-width="3"/>
+    <path d="M140 286 L144 294 L148 286" fill="#f6f3ea" stroke-width="3"/>
+    <rect x="111" y="230" width="18" height="10" rx="4" fill="#c8773c" stroke-width="3"/>
+    <!-- moustache -->
+    <path d="M120 164 C104 156 84 160 72 176 C66 184 56 182 54 176 C60 196 90 196 108 180 C114 176 118 172 120 170 C122 172 126 176 132 180 C150 196 180 196 186 176 C184 182 174 184 168 176 C156 160 136 156 120 164 Z" fill="#ffffff" stroke-width="4.5"/>
+    <!-- big nose -->
+    <path d="M108 140 C100 150 102 166 120 168 C138 166 140 150 132 140 C128 130 112 130 108 140 Z" fill="#ec9d74" stroke-width="4.5"/>
+    <path d="M114 142 C116 138 120 137 122 139" fill="none" stroke="#ffffff" stroke-width="3"/>
+    <!-- grin -->
+    <path d="M100 184 C108 200 132 200 140 184 C130 190 110 190 100 184 Z" fill="#7a2e1c" stroke-width="3.5"/>
+    <path d="M106 187 C114 191 126 191 134 187 L132 192 C124 194 116 194 108 192 Z" fill="#ffffff" stroke="none"/>
+    <!-- pipe -->
+    <path d="M136 192 L170 206" fill="none" stroke-width="8"/>
+    <path d="M136 192 L170 206" fill="none" stroke="#7a4a22" stroke-width="4"/>
+    <path d="M164 196 L184 196 L182 222 C180 228 168 228 166 222 Z" fill="#8f5a2a" stroke-width="4"/>
+    <ellipse cx="174" cy="196" rx="10" ry="4" fill="#3a2414" stroke-width="3"/>
+    <path d="M176 186 C170 178 182 172 176 164 C172 158 180 152 184 150" fill="none" stroke="#c9d4dc" stroke-width="4"/>
+    <path d="M168 200 L168 220" fill="none" stroke="#b07840" stroke-width="2.5"/>
+  </g>
+</svg>

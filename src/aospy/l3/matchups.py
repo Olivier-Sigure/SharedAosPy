@@ -258,6 +258,7 @@ class Entry:
     damage_cap: int | None = None  # Damage max des armes qui ciblent cette unité (BT_RULES)
     extra_direct: list = field(default_factory=list)  # mortelles venant de règles d'armée (ex. Eat 'Em Alive)
     ignore_first: bool = False  # « ignore le 1er dégât alloué à chaque phase » (ex. Stone Skeleton)
+    ethereal: bool = False  # Éthérés (Nighthaunt) : la Perforation ne dégrade pas sa sauvegarde
 
     @property
     def hp(self) -> int:
@@ -500,6 +501,7 @@ def build_lists(con) -> dict[str, ArmyList]:
         army_direct_abilities(al)
         for e in al.entries:
             e.ignore_first = bool(unit_ability_names(e.unit) & ignore_first_names())
+            e.ethereal = is_ethereal(e.unit, al.faction)
         lists[player] = al
     rate_lists(lists, con)
     return lists
@@ -806,13 +808,23 @@ class Attrition:
     charge_share: float = 0.5  # probabilité moyenne que nos unités aient chargé leurs combats
 
 
-def unit_damage(attacker, models: int, defender, charged: bool = True, extra_direct=()) -> tuple[float, float, float]:
+def is_ethereal(unit, faction: str) -> bool:
+    """Règle de bataille Éthérés : « Ignore negative modifiers to save rolls for friendly NIGHTHAUNT
+    units, excluding Nagash » (armée Nighthaunt seulement)."""
+    return faction == "Nighthaunt" and "NIGHTHAUNT" in unit.keywords and not unit.name.startswith("Nagash")
+
+
+def unit_damage(
+    attacker, models: int, defender, charged: bool = True, extra_direct=(), ignore_rend: bool = False
+) -> tuple[float, float, float]:
     """(dégâts totaux, dont tir, dont aptitudes directes) d'une unité en un round.
 
     Les modes d'une même arme (« Arme: Mode A » / « Arme: Mode B ») sont des alternatives :
     on garde le meilleur, au lieu de les additionner comme le fait `expected_unit_damage`.
     """
     mods = _MODS if charged else _MODS_STILL
+    if ignore_rend:
+        mods = dataclasses.replace(mods, defender_ignore_rend=True)
     best: dict[tuple, tuple[float, str, object, int]] = {}
     for i, (w, c) in enumerate(zip(attacker.weapons, effective_counts(attacker, models), strict=True)):
         key = (w.kind, w.name.split(":")[0].strip()) if ":" in w.name else (w.kind, i)
@@ -869,6 +881,7 @@ def _damage(ea: Entry, eb: Entry, charged: bool, cache: dict, rend: int = 0) -> 
         eb.unit.ward,
         eb.damage_cap,
         eb.ignore_first,
+        eb.ethereal,
         charged,
         rend,
     )
@@ -886,7 +899,7 @@ def _damage(ea: Entry, eb: Entry, charged: bool, cache: dict, rend: int = 0) -> 
                 attacker,
                 weapons=[dataclasses.replace(w, damage=min(w.damage, eb.damage_cap)) for w in attacker.weapons],
             )
-        dmg, ranged, direct = unit_damage(attacker, ea.models, eb.unit, charged, ea.extra_direct)
+        dmg, ranged, direct = unit_damage(attacker, ea.models, eb.unit, charged, ea.extra_direct, eb.ethereal)
         if eb.ignore_first and dmg:
             # 1 dégât ignoré par phase où l'attaquant blesse : tir, mêlée, mortelles d'aptitude
             # (impact en phase de charge, fin de tour…), sans descendre sous 0 dans chaque phase.
@@ -1427,6 +1440,13 @@ def profile_row(al: ArmyList) -> str:
     )
 
 
+def _eff_save(al: ArmyList, rend: float) -> float:
+    """Sauvegarde effective moyenne (pondérée par les points) contre une perforation moyenne `rend` ;
+    les unités éthérées gardent leur sauvegarde."""
+    pts = al.points or 1
+    return sum((e.unit.save if e.ethereal else min(7, e.unit.save + rend)) * e.points for e in al.entries) / pts
+
+
 def match_text(a: ArmyList, b: ArmyList, m: Matchup, cache: dict) -> str:
     oa, ob, da, db = offense(a), offense(b), defense(a), defense(b)
     hits_a, hits_b = anti_hits(oa, b), anti_hits(ob, a)
@@ -1449,9 +1469,9 @@ def match_text(a: ArmyList, b: ArmyList, m: Matchup, cache: dict) -> str:
         f"- *Perforation contre armure* : nos dégâts ont une perforation moyenne de {_rend_txt(oa.rend)} "
         f"({oa.rend2_share:.0%} à −2 ou mieux) face à une armure moyenne de {_save_txt(db.save)} "
         f"({db.heavy_share:.0%} de leurs points en 3+ ou mieux), soit une sauvegarde effective "
-        f"d'environ {_save_txt(min(7, db.save + oa.rend))}. Dans l'autre sens : {_rend_txt(ob.rend)} "
+        f"d'environ {_save_txt(_eff_save(b, oa.rend))}. Dans l'autre sens : {_rend_txt(ob.rend)} "
         f"({ob.rend2_share:.0%} à −2 ou mieux) contre notre {_save_txt(da.save)} "
-        f"({da.heavy_share:.0%} en 3+ ou mieux), effective {_save_txt(min(7, da.save + ob.rend))}.",
+        f"({da.heavy_share:.0%} en 3+ ou mieux), effective {_save_txt(_eff_save(a, ob.rend))}.",
         f"- *Dégâts qui ignorent l'armure* (critiques mortels + aptitudes) : {oa.mortal_share:.0%} des nôtres, "
         f"{ob.mortal_share:.0%} des leurs. Wards : {db.ward_share:.0%} de leurs points"
         + (f" ({_save_txt(db.ward_avg)})" if db.ward_share else "")

@@ -244,8 +244,9 @@ def classify_phase(ability: AbilityEntry) -> str:
     (`CHOICE_CATEGORIES`, cf. `split_pool._CHOICE_CLUSTERS`) va dans la
     phase de sa sous-section (`ability_phase`, posé par `pdf_builder`), même
     si son `condition` nomme une autre phase (« Your Combat Phase ») — c'est
-    sa copie de choix, l'original reste à sa phase."""
-    if ability.ability_category in CHOICE_CATEGORIES:
+    sa copie de choix, l'original reste à sa phase. Même règle pour une
+    phase imposée par `phase_overrides` (`phase_forced`)."""
+    if ability.ability_category in CHOICE_CATEGORIES or ability.phase_forced:
         return _PHASE_FIELD_TO_KEY[ability.ability_phase.strip().lower()]
     if any(keyword_key(kw) == "asterism" for kw in (ability.keywords or "").split(",") if kw.strip()):
         return "asterism"

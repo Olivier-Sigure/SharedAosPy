@@ -47,6 +47,9 @@ class CombatModifiers:
     attacker_charged: bool = False
     defender_all_out_defense: bool = False
     attacker_ranged_double: bool = False
+    #: « Ignore negative modifiers to save rolls » (Éthérés, Nighthaunt) : la Perforation
+    #: (arme + bonus Anti-X/charge) ne dégrade plus la sauvegarde ; les bonus restent.
+    defender_ignore_rend: bool = False
 
 
 def _prob_x_plus(x: int, modifier: int = 0) -> float:
@@ -186,6 +189,12 @@ def _intrinsic_bonus(
     return bonus
 
 
+def _rend(weapon: Weapon, bonus, modifiers: CombatModifiers) -> int:
+    """Perforation totale appliquée à la sauvegarde (0 si le défenseur ignore les malus)."""
+    rend = weapon.rend + bonus.rend
+    return min(rend, 0) if modifiers.defender_ignore_rend else rend
+
+
 def expected_weapon_damage(
     weapon: Weapon,
     attacker_models: int,
@@ -217,7 +226,7 @@ def expected_weapon_damage(
     p_wound = _prob_x_plus(weapon.wound, bonus.wound)
 
     save_mod = 1 if modifiers.defender_all_out_defense else 0
-    save_eff = defender.save + weapon.rend + bonus.rend - save_mod
+    save_eff = defender.save + _rend(weapon, bonus, modifiers) - save_mod
     if save_eff > 6:
         p_save = 0.0
     else:
@@ -382,7 +391,7 @@ def weapon_damage_moments(
     p_wound = _prob_x_plus(weapon.wound, bonus.wound)
 
     save_mod = 1 if modifiers.defender_all_out_defense else 0
-    save_eff = defender.save + weapon.rend + bonus.rend - save_mod
+    save_eff = defender.save + _rend(weapon, bonus, modifiers) - save_mod
     p_save = 0.0 if save_eff > 6 else _prob_x_plus(save_eff)
     p_unsaved = 1.0 - p_save
 
@@ -563,7 +572,7 @@ def weapon_damage_distribution(
     p_wound = _prob_x_plus(weapon.wound, bonus.wound)
 
     save_mod = 1 if modifiers.defender_all_out_defense else 0
-    save_eff = defender.save + weapon.rend + bonus.rend - save_mod
+    save_eff = defender.save + _rend(weapon, bonus, modifiers) - save_mod
     p_save = 0.0 if save_eff > 6 else _prob_x_plus(save_eff)
     p_unsaved = 1.0 - p_save
 

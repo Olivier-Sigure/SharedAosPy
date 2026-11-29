@@ -26,7 +26,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 from .pairing import Pairing
-from .pairing_robust import guaranteed, step1
+from .pairing_robust import guaranteed, reference, step1
 
 DATA = Path(__file__).resolve().parents[3] / "data" / "2026-27 L3 Aller" / "Données"
 
@@ -57,20 +57,23 @@ def pair_sigmas(inp, conf: dict[str, str], tactics_written: set[str]) -> dict[tu
 
 
 def _draw(args):
-    inp, mode, noise, x0 = args
+    inp, mode, noise, x0, base, forced = args
 
     def score(u, t, m):
         return inp.at(u, t, m) + noise[(u, t)]
 
     M, Ds, v, x = step1(Pairing(score, inp.ours, inp.theirs, inp.maps, mode))
-    return v, v - guaranteed(M, x0), Ds[max(range(len(Ds)), key=lambda k: x[k])]
+    g = guaranteed(M, x0)
+    return (g if forced else v), v - g - base, Ds[max(range(len(Ds)), key=lambda k: x[k])]
 
 
-def simulate(inp, sigmas, draws=200, mode="mixte", seed=0):
-    """Référence `(valeur, mélange)` et tirages `(valeur, regret du plan de référence, défenseur en tête)`."""
-    _, Ds, v0, x0 = step1(Pairing(inp.at, inp.ours, inp.theirs, inp.maps, mode))
+def simulate(inp, sigmas, draws=200, mode="mixte", seed=0, forced=None):
+    """Référence `(valeur, mélange)` et tirages `(valeur, regret du plan de référence, défenseur en tête)`.
+    `forced` : notre défenseur d'étape 1 imposé (valeur = sa garantie, regret en plus de celui d'aujourd'hui)."""
+    _, Ds, v0, x0, base = reference(Pairing(inp.at, inp.ours, inp.theirs, inp.maps, mode), forced)
     rnd = random.Random(seed)
-    jobs = [(inp, mode, {k: rnd.gauss(0.0, s) for k, s in sigmas.items()}, x0) for _ in range(draws)]
+    jobs = [(inp, mode, {k: rnd.gauss(0.0, s) for k, s in sigmas.items()}, x0, base, forced is not None)
+            for _ in range(draws)]
     with ProcessPoolExecutor() as ex:
         rows = list(ex.map(_draw, jobs, chunksize=4))
     return (v0, {Ds[i]: x0[i] for i in range(len(Ds)) if x0[i] > 0.005}), rows
@@ -99,7 +102,7 @@ def report(inp, sigmas, conf, ref, rows, seuil, sgn) -> list[str]:
         "(10e / 50e / 90e centiles)",
         f"- Regret du plan de référence : moyen {sum(regs) / n:.2f}, > {seuil:g} dans "
         f"{sum(r > seuil for r in regs) / n:.0%} des tirages, pire {max(regs):.1f}",
-        "- Défenseur en tête : " + ", ".join(f"{d} {c / n:.0%}" for d, c in sorted(tops.items(), key=lambda t: -t[1])),
+        "- Défenseur en tête (solveur libre) : " + ", ".join(f"{d} {c / n:.0%}" for d, c in sorted(tops.items(), key=lambda t: -t[1])),
         "",
         "Confiance des listes (σ par paire = √(σ grille² + σ nous² + σ eux²), défauts proposés à valider) :",
         "",

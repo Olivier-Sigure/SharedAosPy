@@ -12,8 +12,12 @@ modifiée − valeur garantie par l'ancien mélange. Une case est **pivot** si s
 
 Les cases pivot sont celles à relire en fiche match (skill `match-analysis`) avant de croire le solveur.
 
+`--defenseur LISTE` : notre défenseur d'étape 1 est imposé par le capitaine (stratégie pure). Valeur de référence
+= ce qu'il garantit (pire réponse adverse) ; le regret est compté **en plus** de celui d'aujourd'hui (le coût du
+choix imposé sur la grille actuelle est retiré) : pivot = case qui rend ce choix encore plus coûteux.
+
 Usage : aospy l3 robustesse --team Melusior --ronde 1 [--delta 3] [--seuil 0.5] [--mode mixte|prudent]
-        [--sans-notes] [--sans-tactiques] [--tirages 200 [--graine 0]]
+        [--sans-notes] [--sans-tactiques] [--tirages 200 [--graine 0]] [--defenseur LISTE]
 """
 
 from __future__ import annotations
@@ -33,27 +37,41 @@ def step1(P: Pairing):
     return M, Ds, v, x
 
 
+def reference(P: Pairing, forced=None):
+    """(matrice, défenseurs, valeur de référence, mélange de référence, regret de base) de l'étape 1 ;
+    `forced` = notre défenseur imposé (stratégie pure, valeur = sa garantie)."""
+    M, Ds, v, x = step1(P)
+    if forced is None:
+        return M, Ds, v, x, 0.0
+    x0 = [1.0 if d == forced else 0.0 for d in Ds]
+    g = guaranteed(M, x0)
+    return M, Ds, g, x0, v - g
+
+
 def guaranteed(M, x):
     """Valeur garantie par le mélange `x` (pire réponse adverse)."""
     return min(sum(x[i] * M[i][j] for i in range(len(M))) for j in range(len(M[0])))
 
 
 def _shifted(args):
-    inp, mode, us, them, d, x0 = args
+    inp, mode, us, them, d, x0, base, forced = args
 
     def score(u, t, m):
         return inp.at(u, t, m) + (d if (u, t) == (us, them) else 0.0)
 
     M, Ds, v, x = step1(Pairing(score, inp.ours, inp.theirs, inp.maps, mode))
     best = max(range(len(Ds)), key=lambda k: x[k])
-    return us, them, d, v, v - guaranteed(M, x0), Ds[best], x[best]
+    g = guaranteed(M, x0)
+    return us, them, d, (g if forced else v), v - g - base, Ds[best], x[best]
 
 
-def pivots(inp, mode="mixte", delta=3.0):
+def pivots(inp, mode="mixte", delta=3.0, forced=None):
     """Référence `(valeur, mélange {défenseur: proba})` et toutes les lignes
-    `(nous, eux, δ, valeur, regret, défenseur le plus probable, proba)`, pivots d'abord."""
-    _, Ds, v0, x0 = step1(Pairing(inp.at, inp.ours, inp.theirs, inp.maps, mode))
-    jobs = [(inp, mode, us, them, d, x0) for us in inp.ours for them in inp.theirs for d in (-delta, delta)]
+    `(nous, eux, δ, valeur, regret, défenseur le plus probable, proba)`, pivots d'abord.
+    `forced` : notre défenseur d'étape 1 imposé (valeur = sa garantie, regret en plus de celui d'aujourd'hui)."""
+    _, Ds, v0, x0, base = reference(Pairing(inp.at, inp.ours, inp.theirs, inp.maps, mode), forced)
+    jobs = [(inp, mode, us, them, d, x0, base, forced is not None)
+            for us in inp.ours for them in inp.theirs for d in (-delta, delta)]
     with ProcessPoolExecutor() as ex:
         rows = list(ex.map(_shifted, jobs))
     rows.sort(key=lambda r: -r[4])
@@ -75,6 +93,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--tirages", type=int, default=0,
                     help="+ fourchette : N tirages de toute la grille bruitée selon la confiance (pairing_noise)")
     ap.add_argument("--graine", type=int, default=0, help="graine des tirages (défaut 0)")
+    ap.add_argument("--defenseur", metavar="LISTE",
+                    help="notre défenseur d'étape 1 imposé (choix du capitaine) au lieu du mélange du solveur")
     a = ap.parse_args(argv)
 
     team = _find(a.team, list(FILE_NAME))
@@ -87,7 +107,8 @@ def main(argv: list[str] | None = None) -> int:
     if inp is None:
         raise SystemExit(f"{team} ne joue pas la ronde {a.ronde} (BYE).")
 
-    (v0, mix), rows = pivots(inp, a.mode, a.delta)
+    forced = _find(a.defenseur, inp.ours) if a.defenseur else None
+    (v0, mix), rows = pivots(inp, a.mode, a.delta, forced)
     plan = ", ".join(f"{d} {p:.0%}" for d, p in sorted(mix.items(), key=lambda t: -t[1]))
     piv = [r for r in rows if r[4] > a.seuil]
     out = [
@@ -95,9 +116,15 @@ def main(argv: list[str] | None = None) -> int:
         "",
         f"Maps : {' · '.join(inp.maps)} · chaque case (paire, 3 maps) bougée de ±{a.delta:g} pts de victoire",
         "",
-        f"Référence : valeur de la ronde {sgn(v0)} · notre défenseur (étape 1) : {plan}",
+        f"Référence : valeur de la ronde {sgn(v0)} · notre défenseur (étape 1) : {plan}"
+        + (" — **imposé** (valeur = sa garantie, pire réponse adverse)" if forced else ""),
         "",
     ]
+    if forced:
+        _, _, vfree, _ = step1(Pairing(inp.at, inp.ours, inp.theirs, inp.maps, a.mode))
+        out += [f"Coût du choix imposé sur la grille actuelle : {vfree - v0:.1f} pt (solveur libre : {sgn(vfree)}). "
+                "Regret ci-dessous = coût **en plus** si la case est fausse de δ (négatif : le choix imposé "
+                "coûte moins) ; « nouveau défenseur » = celui du solveur libre.", ""]
     if not piv:
         worst = rows[0]
         out.append(f"Aucune case pivot (regret > {a.seuil:g}) : le plan tient à ±{a.delta:g} sur chaque case prise "
@@ -125,7 +152,7 @@ def main(argv: list[str] | None = None) -> int:
 
         conf = pn.confidence()
         sig = pn.pair_sigmas(inp, conf, set(hand_levels()))
-        ref, draws = pn.simulate(inp, sig, a.tirages, a.mode, a.graine)
+        ref, draws = pn.simulate(inp, sig, a.tirages, a.mode, a.graine, forced)
         out += [""] + pn.report(inp, sig, conf, ref, draws, a.seuil, sgn)
     print("\n".join(out))
     return 0

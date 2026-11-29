@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" width="240" height="300">
+  <defs>
+    <radialGradient id="obGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#e8fbff"/>
+      <stop offset="0.35" stop-color="#6fe0ff"/>
+      <stop offset="1" stop-color="#1b6fa8"/>
+    </radialGradient>
+  </defs>
+  <g stroke="#2b2118" stroke-linejoin="round" stroke-linecap="round">
+    <!-- torso / bone cuirass -->
+    <path d="M30 292 C32 250 52 226 84 216 L156 216 C188 226 208 250 210 292 Z" fill="#e9dfc4" stroke-width="5"/>
+    <path d="M150 220 C182 230 200 254 202 292 L170 292 C172 262 166 238 150 220 Z" fill="#cbbd98" stroke="none"/>
+    <!-- sternum and ribs -->
+    <path d="M120 226 L120 290" fill="none" stroke-width="4"/>
+    <path d="M118 238 C98 238 80 246 66 260" fill="none" stroke-width="3"/>
+    <path d="M118 254 C100 254 84 262 72 276" fill="none" stroke-width="3"/>
+    <path d="M118 270 C104 270 92 278 84 290" fill="none" stroke-width="3"/>
+    <path d="M122 238 C142 238 160 246 174 260" fill="none" stroke-width="3"/>
+    <path d="M122 254 C140 254 156 262 168 276" fill="none" stroke-width="3"/>
+    <path d="M122 270 C136 270 148 278 156 290" fill="none" stroke-width="3"/>
+    <!-- bronze gorget -->
+    <path d="M78 214 C96 230 144 230 162 214 L156 204 C140 214 100 214 84 204 Z" fill="#6e4520" stroke-width="4"/>
+    <path d="M90 214 C104 220 136 220 150 214" fill="none" stroke="#5e3a18" stroke-width="3"/>
+    <!-- left pauldron -->
+    <path d="M14 262 C8 228 30 200 66 198 C84 198 94 210 92 226 C80 222 60 226 48 240 C36 252 30 266 14 262 Z" fill="#e9dfc4" stroke-width="5"/>
+    <path d="M20 256 C22 236 40 216 64 210" fill="none" stroke="#b7a77e" stroke-width="3"/>
+    <path d="M24 236 C16 222 10 210 8 192 C22 204 32 214 38 226 Z" fill="#f4ecd6" stroke-width="3.5"/>
+    <path d="M44 216 C40 200 40 186 44 170 C52 184 58 198 58 210 Z" fill="#f4ecd6" stroke-width="3.5"/>
+    <path d="M20 262 C30 246 48 230 70 226 C80 224 88 226 92 226" fill="none" stroke="#6a4219" stroke-width="5"/>
+    <!-- right pauldron -->
+    <path d="M226 262 C232 228 210 200 174 198 C156 198 146 210 148 226 C160 222 180 226 192 240 C204 252 210 266 226 262 Z" fill="#cbbd98" stroke-width="5"/>
+    <path d="M220 256 C218 236 200 216 176 210" fill="none" stroke="#a39268" stroke-width="3"/>
+    <path d="M216 236 C224 222 230 210 232 192 C218 204 208 214 202 226 Z" fill="#e9dfc4" stroke-width="3.5"/>
+    <path d="M196 216 C200 200 200 186 196 170 C188 184 182 198 182 210 Z" fill="#e9dfc4" stroke-width="3.5"/>
+    <path d="M220 262 C210 246 192 230 170 226 C160 224 152 226 148 226" fill="none" stroke="#6a4219" stroke-width="5"/>
+    <!-- neck vertebrae -->
+    <rect x="104" y="186" width="32" height="14" rx="6" fill="#d8cba6" stroke-width="3"/>
+    <!-- bone crest (fan of bone blades on bronze plate) -->
+    <path d="M116 64 C96 50 70 40 40 40 C52 52 64 62 86 70 Z" fill="#d8cba6" stroke-width="4"/>
+    <path d="M124 64 C144 50 170 40 200 40 C188 52 176 62 154 70 Z" fill="#cbbd98" stroke-width="4"/>
+    <path d="M114 62 C100 40 82 24 58 14 C64 32 76 50 94 64 Z" fill="#e9dfc4" stroke-width="4"/>
+    <path d="M126 62 C140 40 158 24 182 14 C176 32 164 50 146 64 Z" fill="#d8cba6" stroke-width="4"/>
+    <path d="M110 60 C104 38 104 22 120 6 C136 22 136 38 130 60 Z" fill="#f4ecd6" stroke-width="4"/>
+    <path d="M120 14 L120 54 M112 30 L128 30 M110 44 L130 44" fill="none" stroke="#b7a77e" stroke-width="2.5"/>
+    <path d="M72 30 L92 52 M162 30 L148 52" fill="none" stroke="#b7a77e" stroke-width="2.5"/>
+    <path d="M86 70 C96 56 144 56 154 70 Z" fill="#7a4d22" stroke-width="4"/>
+    <!-- cranium -->
+    <path d="M50 120 C46 70 80 46 120 46 C160 46 194 70 190 120 C188 146 176 160 168 170 L72 170 C64 160 52 146 50 120 Z" fill="#efe6cc" stroke-width="5"/>
+    <path d="M176 84 C190 104 190 132 178 156 L168 170 L150 170 C172 146 180 116 176 84 Z" fill="#d3c49d" stroke="none"/>
+    <path d="M80 64 C92 54 108 52 118 54" fill="none" stroke="#ffffff" stroke-width="5"/>
+    <!-- bronze helm band with studs -->
+    <path d="M52 100 C70 84 96 78 120 78 C144 78 170 84 188 100 L186 114 C166 100 144 94 120 94 C96 94 74 100 54 114 Z" fill="#7a4d22" stroke-width="4"/>
+    <path d="M58 108 C78 96 98 90 120 90 C142 90 162 96 182 108" fill="none" stroke="#6a4219" stroke-width="3"/>
+    <circle cx="74" cy="96" r="4" fill="#e0b070" stroke-width="2"/>
+    <circle cx="120" cy="84" r="5" fill="#e0b070" stroke-width="2"/>
+    <circle cx="166" cy="96" r="4" fill="#e0b070" stroke-width="2"/>
+    <!-- cheekbones -->
+    <path d="M60 140 C62 156 72 164 84 166" fill="none" stroke="#b7a77e" stroke-width="3"/>
+    <path d="M180 140 C178 156 168 164 156 166" fill="none" stroke="#b7a77e" stroke-width="3"/>
+    <!-- eye sockets -->
+    <path d="M64 124 C64 110 80 106 96 112 C108 116 110 128 104 138 C96 150 70 148 64 124 Z" fill="#1c1a22" stroke-width="4"/>
+    <path d="M176 124 C176 110 160 106 144 112 C132 116 130 128 136 138 C144 150 170 148 176 124 Z" fill="#1c1a22" stroke-width="4"/>
+    <circle cx="86" cy="128" r="16" fill="#2f86b8" stroke="none" opacity="0.55"/>
+    <circle cx="154" cy="128" r="16" fill="#2f86b8" stroke="none" opacity="0.55"/>
+    <circle cx="86" cy="128" r="12" fill="url(#obGlow)" stroke="none"/>
+    <circle cx="154" cy="128" r="12" fill="url(#obGlow)" stroke="none"/>
+    <circle cx="82" cy="124" r="3" fill="#ffffff" stroke="none"/>
+    <circle cx="150" cy="124" r="3" fill="#ffffff" stroke="none"/>
+    <!-- stern brows -->
+    <path d="M58 108 L104 118" fill="none" stroke-width="6"/>
+    <path d="M182 108 L136 118" fill="none" stroke-width="6"/>
+    <!-- nose cavity -->
+    <path d="M120 138 C112 146 110 156 114 160 L120 156 L126 160 C130 156 128 146 120 138 Z" fill="#1c1a22" stroke-width="3"/>
+    <!-- jaw -->
+    <path d="M74 166 C76 196 96 210 120 210 C144 210 164 196 166 166 Z" fill="#e3d8b8" stroke-width="5"/>
+    <path d="M150 168 C160 178 160 196 140 206 C152 196 156 184 150 168 Z" fill="#c4b48c" stroke="none"/>
+    <!-- teeth: clenched grin -->
+    <path d="M80 168 C90 182 150 182 160 168 C160 190 140 200 120 200 C100 200 80 190 80 168 Z" fill="#fbf6e6" stroke-width="3"/>
+    <path d="M82 178 C100 186 140 186 158 178" fill="none" stroke-width="3"/>
+    <path d="M94 172 L96 196 M107 175 L108 199 M120 176 L120 200 M133 175 L132 199 M146 172 L144 196" fill="none" stroke-width="2.5"/>
+    <!-- cracks -->
+    <path d="M146 58 l-6 12 l6 6" fill="none" stroke-width="2.5"/>
+    <path d="M62 150 l8 4" fill="none" stroke-width="2"/>
+  </g>
+</svg>

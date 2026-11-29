@@ -10,7 +10,11 @@ Produit, dans `data/2026-27 L3 Aller/PDF/` par défaut :
 Nécessite l'extra `[roster]` (reportlab). `--l3-dir` ne change que les fichiers lus ici (calendrier,
 fiches, matchups) ; le solveur lit les données du dépôt.
 
-Usage : aospy l3 pdf [--team Melusior|"Vae Victis Vernou"] [--out DIR] [--l3-dir DIR]
+`--defenseur N:LISTE` (répétable, avec `--team`) : notre défenseur de map 1 de la ronde N est imposé par le
+capitaine ; le récapitulatif l'affiche avec sa garantie (pire réponse adverse), la table du solveur libre reste.
+Le plan détaillé, lui, se régénère avant avec `aospy l3 plan-appariement --defenseur N:LISTE`.
+
+Usage : aospy l3 pdf [--team Melusior|"Vae Victis Vernou"] [--out DIR] [--l3-dir DIR] [--defenseur N:LISTE ...]
 """
 
 from __future__ import annotations
@@ -61,8 +65,18 @@ def summary_table(rows: list[dict]) -> str:
     return "\n".join(out)
 
 
-def plan_markdown(team: str, l3_dir: Path, mode: str = "mixte") -> str:
-    """Plan d'appariement complet d'une équipe (tableau + solveur étape 1 pour chaque ronde)."""
+def _forced_row(md: str, name: str) -> str:
+    """Plancher (« −0.8 (si X) ») de la liste `name` dans la table de l'étape 1 du solveur."""
+    for line in md.splitlines():
+        if line.startswith(f"| {name} |"):
+            return line.split("|")[2].strip()
+    return ""
+
+
+def plan_markdown(team: str, l3_dir: Path, mode: str = "mixte", forced: dict[int, str] | None = None) -> str:
+    """Plan d'appariement complet d'une équipe (tableau + solveur étape 1 pour chaque ronde) ;
+    `forced` = {ronde: notre défenseur de map 1 imposé}."""
+    forced = forced or {}
     from . import pairing
 
     cal = json.loads((l3_dir / "Données" / "scenarios.json").read_text(encoding="utf-8"))["calendrier"][team]
@@ -76,7 +90,16 @@ def plan_markdown(team: str, l3_dir: Path, mode: str = "mixte") -> str:
             continue
         args = pairing._parser().parse_args(["--team", team, "--ronde", str(n), "--mode", mode])
         md = pairing.render(args)
-        rows.append({"ronde": n, "adversaire": opp, **summarize_round(md)})
+        row = {"ronde": n, "adversaire": opp, **summarize_round(md)}
+        if n in forced:
+            d = forced[n]
+            floor = _forced_row(md, d)
+            row["valeur"] = floor.split(" ")[0] or row["valeur"]
+            row["defenseurs"] = [f"**{d} (imposé)**"]
+            note = (f"**Défenseur imposé par le capitaine : {d}** — valeur de ronde garantie {floor} "
+                    f"(pire réponse adverse). Table ci-dessous = solveur libre, pour comparaison.")
+            md = md.replace("\n## Étape 1", f"\n{note}\n\n## Étape 1", 1)
+        rows.append(row)
         sections.append(md)
     head = f"# Plan d'appariement {team}\n\nÉtape 1 de chaque ronde (mode {mode}).\n\n{summary_table(rows)}\n"
     return head + "\n---\n\n" + "\n\n---\n\n".join(sections) + "\n"
@@ -87,7 +110,8 @@ def _round_number(path: Path) -> int:
     return int(m.group(1)) if m else 99
 
 
-def build_team(team: str, l3_dir: Path, out_dir: Path, mode: str = "mixte") -> list[Path]:
+def build_team(team: str, l3_dir: Path, out_dir: Path, mode: str = "mixte",
+               forced: dict[int, str] | None = None) -> list[Path]:
     from ..reports.markdown_pdf import build
 
     short = FILE_NAME[team]
@@ -95,7 +119,7 @@ def build_team(team: str, l3_dir: Path, out_dir: Path, mode: str = "mixte") -> l
     made: list[Path] = []
 
     plan_md = out_dir / f"Plan d'appariement {team}.md"
-    plan_md.write_text(plan_markdown(team, l3_dir, mode), encoding="utf-8")
+    plan_md.write_text(plan_markdown(team, l3_dir, mode, forced), encoding="utf-8")
     made.append(build(plan_md.with_suffix(".pdf"), [plan_md], titre=f"Plan d'appariement {team}"))
 
     # plan détaillé (`aospy l3 plan-appariement`) : 00 Index.md puis une page par ronde, s'il a été généré
@@ -131,7 +155,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", type=Path, help="dossier de sortie (défaut : <l3-dir>/PDF)")
     ap.add_argument("--l3-dir", type=Path, default=DEFAULT_DIR, help="dossier des données L3 (lu seulement)")
     ap.add_argument("--mode", choices=["mixte", "prudent"], default="mixte", help="mode du solveur d'appariement")
+    ap.add_argument("--defenseur", action="append", default=[], metavar="N:LISTE",
+                    help="notre défenseur de map 1 imposé pour la ronde N (répétable, avec --team)")
     a = ap.parse_args(argv)
+    if a.defenseur and not a.team:
+        ap.error("--defenseur demande --team")
+    forced = {int(r): name for r, _, name in (f.partition(":") for f in a.defenseur)}
     try:
         import reportlab  # noqa: F401
     except ImportError:
@@ -139,6 +168,6 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     out = a.out or a.l3_dir / "PDF"
     for team in [a.team] if a.team else TEAMS:
-        for p in build_team(team, a.l3_dir, out, a.mode):
+        for p in build_team(team, a.l3_dir, out, a.mode, forced):
             print(f"PDF généré : {p}")
     return 0

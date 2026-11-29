@@ -17,10 +17,9 @@ import os
 from reportlab.lib.units import mm
 from reportlab.platypus import NextPageTemplate, PageBreak, Paragraph, Spacer
 
+from ..pdf_theme import BLOOD_GREEN, BLOOD_RED, today_str
 from . import best_report
 from .common import (
-    BLOOD_GREEN,
-    BLOOD_RED,
     SectionMarker,
     alliance_badge,
     body_text,
@@ -33,7 +32,6 @@ from .common import (
     section_note,
     section_title,
     subhead,
-    today_str,
 )
 
 BAND_TEXT = "AGE OF SIGMAR  ·  MEILLEURS PROFILS (COMBAT × COÛT)  ·  ÉD. TM"

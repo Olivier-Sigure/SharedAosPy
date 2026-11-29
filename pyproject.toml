@@ -48,6 +48,7 @@ where = ["src"]
 [tool.setuptools.package-data]
 "aospy.persistence" = ["*.sql"]
 "aospy.tournament_kit" = ["assets/*.ttf", "assets/*.jpg"]
+"aospy.l3" = ["assets/factions/*.svg"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

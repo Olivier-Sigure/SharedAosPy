@@ -58,6 +58,8 @@ class PairingInput:
     score: Mapping[Key, float]  # base + correction, vue de nous
     base: Mapping[Key, float] = field(default_factory=dict)  # grille du moteur seule (même valeur pour chaque carte)
     detail: Mapping[Key, str] = field(default_factory=dict)  # explication courte de la correction, facultative
+    # σ de l'issue dû au carnage, pts de victoire par paire (nous, eux) ; vide = non calculé (`l3.carnage`)
+    spread: Mapping[tuple[str, str], float] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
         missing = [(u, t, m) for u in self.ours for t in self.theirs for m in self.maps if (u, t, m) not in self.score]
@@ -113,12 +115,14 @@ def build_input(
     notes: bool = True,
     tactics: bool = True,
     scenario: str = "centre",
+    carnage: bool = False,
 ) -> Optional[PairingInput]:
     """`PairingInput` d'une ronde à partir des fichiers de la L3 ; `None` si l'équipe est au BYE.
 
     Sans `map_model`, la correction = composante scénario (`scenario` : `centre` | `brut` →
     `scenario_matchup.ScenarioMatchup`, `notes` → `notes_model`) + tactiques de bataille
     (`l3.tactics.TacticsModel`, pts de tactique attendus des deux listes sur la carte), chacune désactivable.
+    `carnage` : remplit `spread` (σ de l'issue par paire, `l3.carnage`, lit la base).
     """
     if team not in FILE_NAME:
         raise ValueError(f"équipe inconnue : {team!r} (attendu : {', '.join(FILE_NAME)})")
@@ -143,4 +147,11 @@ def build_input(
         map_model = combine(*parts)
     model = map_model
     maps = S["rondes"][str(round_)]
-    return assemble(team, opponent, round_, list(ours), list(theirs), maps, grid(team, round_), model)
+    inp = assemble(team, opponent, round_, list(ours), list(theirs), maps, grid(team, round_), model)
+    if carnage:
+        from dataclasses import replace
+
+        from . import carnage as cg
+
+        inp = replace(inp, spread=cg.spread(cg.pairs(inp.ours, inp.theirs)))
+    return inp

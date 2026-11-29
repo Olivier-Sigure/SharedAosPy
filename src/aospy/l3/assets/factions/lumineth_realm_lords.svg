@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" width="240" height="300">
+  <defs>
+    <radialGradient id="lrGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#e9fbff" stop-opacity="0.95"/>
+      <stop offset="0.5" stop-color="#8fe3ff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#8fe3ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lrCrystal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e6fbff"/>
+      <stop offset="0.5" stop-color="#5fd0f5"/>
+      <stop offset="1" stop-color="#1f7fc4"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#2b2118" stroke-linejoin="round" stroke-linecap="round">
+    <!-- robe / shoulders -->
+    <path d="M16 292 C18 252 38 226 76 214 L164 214 C202 226 222 252 224 292 Z" fill="#f4f6fa" stroke-width="5"/>
+    <path d="M164 218 C196 230 212 256 214 292 L188 292 C188 262 180 238 164 218 Z" fill="#c9d6e6" stroke="none"/>
+    <!-- pale blue mantle bands -->
+    <path d="M24 268 C40 246 64 232 92 228 L100 244 C74 248 52 260 38 280 Z" fill="#9cc8ee" stroke-width="4"/>
+    <path d="M216 268 C200 246 176 232 148 228 L140 244 C166 248 188 260 202 280 Z" fill="#7fb2df" stroke-width="4"/>
+    <!-- gold trim centre panel -->
+    <path d="M100 222 L120 292 L140 222 Z" fill="#e8c34a" stroke-width="4"/>
+    <path d="M108 228 L120 272 L132 228 Z" fill="#f4f6fa" stroke-width="3"/>
+    <path d="M120 236 L126 246 L120 256 L114 246 Z" fill="url(#lrCrystal)" stroke-width="2.5"/>
+    <!-- high flared collar -->
+    <path d="M64 222 C52 200 50 178 56 156 L100 206 L140 206 L184 156 C190 178 188 200 176 222 C150 232 90 232 64 222 Z" fill="#ffffff" stroke-width="4"/>
+    <path d="M64 206 C60 192 60 180 62 170 L92 204 Z M176 206 C180 192 180 180 178 170 L148 204 Z" fill="#9cc8ee" stroke-width="3"/>
+    <path d="M70 220 C96 228 144 228 170 220" fill="none" stroke="#e8c34a" stroke-width="4"/>
+    <!-- neck -->
+    <path d="M104 190 L104 214 C112 218 128 218 136 214 L136 190 Z" fill="#e4c8b2" stroke-width="4"/>
+    <!-- long ears -->
+    <path d="M66 146 C46 132 28 110 18 88 C40 96 62 114 76 134 Z" fill="#f6e2d2" stroke-width="4"/>
+    <path d="M174 146 C194 132 212 110 222 88 C200 96 178 114 164 134 Z" fill="#e4c8b2" stroke-width="4"/>
+    <path d="M30 100 C44 110 56 122 66 136 M210 100 C196 110 184 122 174 136" fill="none" stroke="#d1ad94" stroke-width="2.5"/>
+    <!-- face (chin raised) -->
+    <path d="M64 120 C64 100 90 92 120 92 C150 92 176 100 176 120 C176 156 162 186 142 200 C130 207 110 207 98 200 C78 186 64 156 64 120 Z" fill="#f6e2d2" stroke-width="5"/>
+    <path d="M168 118 C170 150 158 182 136 202 C156 194 172 164 172 126 Z" fill="#e4c8b2" stroke="none"/>
+    <!-- haughty raised brows -->
+    <path d="M76 128 C84 118 98 116 110 122" fill="none" stroke="#c9a24a" stroke-width="5"/>
+    <path d="M130 122 C142 116 156 118 164 128" fill="none" stroke="#c9a24a" stroke-width="5"/>
+    <!-- smug half-closed eyes -->
+    <path d="M78 142 C84 132 104 132 110 142 C104 148 84 148 78 142 Z" fill="#ffffff" stroke-width="3.5"/>
+    <path d="M130 142 C136 132 156 132 162 142 C156 148 136 148 130 142 Z" fill="#ffffff" stroke-width="3.5"/>
+    <circle cx="95" cy="143" r="5" fill="#2f7fc0" stroke="none"/>
+    <circle cx="147" cy="143" r="5" fill="#2f7fc0" stroke="none"/>
+    <circle cx="95" cy="144" r="2" fill="#12304a" stroke="none"/>
+    <circle cx="147" cy="144" r="2" fill="#12304a" stroke="none"/>
+    <path d="M76 140 C84 133 104 133 112 140" fill="#e4c8b2" stroke-width="4"/>
+    <path d="M128 140 C136 133 156 133 164 140" fill="#e4c8b2" stroke-width="4"/>
+    <path d="M76 140 l-7 -4 M164 140 l7 -4" fill="none" stroke-width="3"/>
+    <!-- upturned nose with nostrils showing -->
+    <path d="M120 140 C122 152 126 160 130 166 C126 171 114 171 110 166" fill="none" stroke-width="3.5"/>
+    <ellipse cx="115" cy="167" rx="2.8" ry="1.8" fill="#2b2118" stroke="none"/>
+    <ellipse cx="125" cy="167" rx="2.8" ry="1.8" fill="#2b2118" stroke="none"/>
+    <!-- smug pursed smirk -->
+    <path d="M104 184 C114 189 126 188 140 178" fill="none" stroke-width="4"/>
+    <path d="M140 178 C143 177 146 179 145 183" fill="none" stroke-width="3"/>
+    <!-- blush -->
+    <ellipse cx="82" cy="162" rx="9" ry="4.5" fill="#f2b8a8" stroke="none"/>
+    <ellipse cx="158" cy="162" rx="9" ry="4.5" fill="#f2b8a8" stroke="none"/>
+    <!-- tall white helm / headdress -->
+    <path d="M66 122 C60 90 62 60 76 34 C86 16 104 8 120 6 C136 8 154 16 164 34 C178 60 180 90 174 122 C162 108 144 100 120 100 C96 100 78 108 66 122 Z" fill="#fbfcff" stroke-width="5"/>
+    <path d="M150 20 C168 40 176 76 174 118 C166 110 160 106 152 104 C160 74 158 46 150 20 Z" fill="#d3deec" stroke="none"/>
+    <!-- side wings of helm -->
+    <path d="M68 104 C48 92 36 70 34 48 C48 58 60 70 70 86 Z" fill="#fbfcff" stroke-width="4"/>
+    <path d="M172 104 C192 92 204 70 206 48 C192 58 180 70 170 86 Z" fill="#d3deec" stroke-width="4"/>
+    <!-- gold rim and ridge -->
+    <path d="M66 122 C78 108 96 100 120 100 C144 100 162 108 174 122 L170 110 C158 98 140 92 120 92 C100 92 82 98 70 110 Z" fill="#e8c34a" stroke-width="3.5"/>
+    <path d="M120 10 L120 60" fill="none" stroke="#e8c34a" stroke-width="5"/>
+    <path d="M120 10 L120 60" fill="none" stroke-width="2"/>
+    <path d="M84 40 C90 30 98 22 108 18" fill="none" stroke="#ffffff" stroke-width="4"/>
+    <!-- glowing crystal -->
+    <circle cx="120" cy="76" r="30" fill="url(#lrGlow)" stroke="none"/>
+    <path d="M120 54 L134 74 L120 96 L106 74 Z" fill="url(#lrCrystal)" stroke-width="4"/>
+    <path d="M120 54 L120 96 M106 74 L134 74" fill="none" stroke="#1f7fc4" stroke-width="2"/>
+    <path d="M114 66 L118 60" fill="none" stroke="#ffffff" stroke-width="3"/>
+    <!-- sparkle -->
+    <path d="M152 58 L152 70 M146 64 L158 64" fill="none" stroke="#5fd0f5" stroke-width="3"/>
+    <path d="M86 62 L86 70 M82 66 L90 66" fill="none" stroke="#5fd0f5" stroke-width="2.5"/>
+    <!-- side hair locks -->
+    <path d="M66 118 C60 144 62 170 72 192 C76 168 76 142 74 120 Z" fill="#f3e6b0" stroke-width="3.5"/>
+    <path d="M174 118 C180 144 178 170 168 192 C164 168 164 142 166 120 Z" fill="#e2d290" stroke-width="3.5"/>
+  </g>
+</svg>

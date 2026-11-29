@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" width="240" height="300">
+  <defs>
+    <radialGradient id="idGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#f2ffff" stop-opacity="1"/>
+      <stop offset="0.35" stop-color="#5ff4ea" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#5ff4ea" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g stroke="#2b2118" stroke-linejoin="round" stroke-linecap="round">
+    <!-- bubbles -->
+    <circle cx="214" cy="40" r="9" fill="#d8f7fb" stroke-width="3"/>
+    <circle cx="226" cy="70" r="5" fill="#d8f7fb" stroke-width="2.5"/>
+    <circle cx="200" cy="18" r="5" fill="#d8f7fb" stroke-width="2.5"/>
+    <circle cx="20" cy="160" r="6" fill="#d8f7fb" stroke-width="2.5"/>
+    <circle cx="211" cy="37" r="2.5" fill="#ffffff" stroke="none"/>
+    <!-- torso / scale armour -->
+    <path d="M16 292 C18 250 38 222 78 210 L162 210 C202 222 222 250 224 292 Z" fill="#1f6f86" stroke-width="5"/>
+    <path d="M162 214 C196 228 212 254 214 292 L188 292 C188 262 180 236 162 214 Z" fill="#164f62" stroke="none"/>
+    <!-- scales rows -->
+    <path d="M60 236 a10 10 0 0 0 20 0 a10 10 0 0 0 20 0 a10 10 0 0 0 20 0 a10 10 0 0 0 20 0 a10 10 0 0 0 20 0 a10 10 0 0 0 20 0" fill="none" stroke="#7fd3e0" stroke-width="3"/>
+    <path d="M40 256 a10 10 0 0 0 20 0 a10 10 0 0 0 20 0 a10 10 0 0 0 20 0 a10 10 0 0 0 20 0 a10 10 0 0 0 20 0 a10 10 0 0 0 20 0 a10 10 0 0 0 20 0 a10 10 0 0 0 20 0" fill="none" stroke="#7fd3e0" stroke-width="3"/>
+    <path d="M30 276 a10 10 0 0 0 20 0 a10 10 0 0 0 20 0 a10 10 0 0 0 20 0 a10 10 0 0 0 20 0 a10 10 0 0 0 20 0 a10 10 0 0 0 20 0 a10 10 0 0 0 20 0 a10 10 0 0 0 20 0 a10 10 0 0 0 20 0" fill="none" stroke="#7fd3e0" stroke-width="3"/>
+    <!-- shell pauldrons -->
+    <path d="M14 262 C10 230 34 204 70 204 C82 218 84 236 76 250 C56 246 34 252 14 262 Z" fill="#2aa3a8" stroke-width="5"/>
+    <path d="M26 250 C34 234 46 222 64 214 M40 252 C46 238 56 226 70 220" fill="none" stroke="#1a7479" stroke-width="3"/>
+    <path d="M226 262 C230 230 206 204 170 204 C158 218 156 236 164 250 C184 246 206 252 226 262 Z" fill="#1f8a8f" stroke-width="5"/>
+    <path d="M214 250 C206 234 194 222 176 214 M200 252 C194 238 184 226 170 220" fill="none" stroke="#156266" stroke-width="3"/>
+    <!-- neck -->
+    <path d="M104 186 L104 212 C112 218 128 218 136 212 L136 186 Z" fill="#a6cde0" stroke-width="4"/>
+    <!-- fin ears -->
+    <path d="M66 148 C48 140 32 124 22 104 C34 104 44 112 50 118 C50 110 54 104 58 102 C62 116 70 128 76 138 Z" fill="#bfe0ee" stroke-width="4"/>
+    <path d="M174 148 C192 140 208 124 218 104 C206 104 196 112 190 118 C190 110 186 104 182 102 C178 116 170 128 164 138 Z" fill="#9cc6da" stroke-width="4"/>
+    <!-- face -->
+    <path d="M68 128 C68 112 92 104 120 104 C148 104 172 112 172 128 C172 160 160 186 142 198 C130 206 110 206 98 198 C80 186 68 160 68 128 Z" fill="#bfe0ee" stroke-width="5"/>
+    <path d="M164 126 C166 156 156 184 136 200 C154 192 168 166 168 132 Z" fill="#9cc6da" stroke="none"/>
+    <!-- eyes: big, eerie, glowing cyan -->
+    <path d="M78 146 C82 132 104 130 110 144 C104 154 84 156 78 146 Z" fill="#e9ffff" stroke-width="4"/>
+    <path d="M130 144 C136 130 158 132 162 146 C156 156 136 154 130 144 Z" fill="#e9ffff" stroke-width="4"/>
+    <circle cx="95" cy="144" r="6.5" fill="#1fc6c6" stroke="none"/>
+    <circle cx="145" cy="144" r="6.5" fill="#1fc6c6" stroke="none"/>
+    <circle cx="95" cy="144" r="2.8" fill="#0b3440" stroke="none"/>
+    <circle cx="145" cy="144" r="2.8" fill="#0b3440" stroke="none"/>
+    <circle cx="92" cy="141" r="2" fill="#ffffff" stroke="none"/>
+    <circle cx="142" cy="141" r="2" fill="#ffffff" stroke="none"/>
+    <!-- stern brows -->
+    <path d="M76 132 L108 138" fill="none" stroke-width="5.5"/>
+    <path d="M164 132 L132 138" fill="none" stroke-width="5.5"/>
+    <!-- nose -->
+    <path d="M120 148 C118 160 116 166 114 170 C118 173 124 173 126 170" fill="none" stroke-width="3.5"/>
+    <!-- gills on cheeks -->
+    <path d="M78 164 C82 168 84 172 84 176 M84 160 C88 164 90 168 90 172 M162 164 C158 168 156 172 156 176 M156 160 C152 164 150 168 150 172" fill="none" stroke="#5d9ab4" stroke-width="2.5"/>
+    <!-- dark-lipped frown/smirk -->
+    <path d="M98 184 C112 188 130 186 146 176 C142 190 128 196 114 194 C104 192 99 189 98 184 Z" fill="#2c5f78" stroke-width="3.5"/>
+    <path d="M112 188 L116 194 L120 188 Z M126 187 L130 192 L134 184 Z" fill="#f4f7ef" stroke-width="2"/>
+    <!-- anglerfish helmet: dome -->
+    <path d="M58 136 C50 90 72 50 116 44 C160 40 190 70 186 116 C184 128 180 134 176 138 C158 122 140 118 120 118 C98 118 80 124 58 136 Z" fill="#1f8a8f" stroke-width="5"/>
+    <path d="M160 56 C182 74 190 100 182 132 L176 138 C166 128 158 124 150 122 C166 102 168 78 160 56 Z" fill="#156266" stroke="none"/>
+    <!-- helmet scales -->
+    <path d="M78 84 a8 8 0 0 0 16 0 a8 8 0 0 0 16 0 a8 8 0 0 0 16 0 a8 8 0 0 0 16 0 a8 8 0 0 0 16 0" fill="none" stroke="#5fc6c4" stroke-width="2.5"/>
+    <path d="M70 102 a8 8 0 0 0 16 0 a8 8 0 0 0 16 0 a8 8 0 0 0 16 0 a8 8 0 0 0 16 0 a8 8 0 0 0 16 0 a8 8 0 0 0 16 0" fill="none" stroke="#5fc6c4" stroke-width="2.5"/>
+    <!-- helmet jaw brim with fish teeth over forehead -->
+    <path d="M56 138 C80 120 100 114 120 114 C142 114 162 120 180 136 L176 126 C158 110 140 106 120 106 C98 106 76 112 60 126 Z" fill="#0f4652" stroke-width="4"/>
+    <path d="M66 130 L70 142 L76 126 L82 138 L88 122 L94 134 L100 118 L106 130 L112 116 L118 128 L124 116 L130 128 L136 118 L142 130 L148 120 L154 132 L160 124 L166 136 L172 128" fill="#f4f7ef" stroke-width="2.5"/>
+    <!-- fish eye on helmet side -->
+    <circle cx="166" cy="96" r="12" fill="#f4d23c" stroke-width="4"/>
+    <circle cx="168" cy="96" r="5.5" fill="#1a1a1a" stroke="none"/>
+    <circle cx="164" cy="92" r="2.5" fill="#ffffff" stroke="none"/>
+    <!-- fin crest -->
+    <path d="M70 62 C66 40 74 22 86 12 C92 22 100 30 108 30 C112 18 122 10 134 8 C136 22 146 30 156 32 C164 24 174 22 184 26 C178 40 176 56 172 70 C150 52 110 46 70 62 Z" fill="#3fc7c0" stroke-width="4"/>
+    <path d="M86 16 L88 52 M134 10 L128 46 M182 28 L166 58" fill="none" stroke="#1a7479" stroke-width="3"/>
+    <!-- lure stalk -->
+    <path d="M92 50 C72 26 40 20 26 38 C18 50 22 64 32 76" fill="none" stroke-width="7"/>
+    <path d="M92 50 C72 26 40 20 26 38 C18 50 22 64 32 76" fill="none" stroke="#2aa3a8" stroke-width="3"/>
+    <!-- glowing lure -->
+    <circle cx="34" cy="92" r="34" fill="url(#idGlow)" stroke="none"/>
+    <path d="M34 76 C46 80 50 92 46 100 C42 108 26 108 22 100 C18 92 22 80 34 76 Z" fill="#9ffcf4" stroke-width="4"/>
+    <path d="M30 100 C36 104 42 100 44 94" fill="none" stroke="#3fd8cc" stroke-width="3"/>
+    <circle cx="29" cy="86" r="4" fill="#ffffff" stroke="none"/>
+    <!-- glow sparkles -->
+    <path d="M8 118 L13 113 M60 118 L55 113 M34 130 L34 122" fill="none" stroke="#5ff4ea" stroke-width="3"/>
+    <!-- helmet highlight -->
+    <path d="M84 60 C94 54 104 52 114 52" fill="none" stroke="#bff3ef" stroke-width="3.5"/>
+    <!-- cyan collar trim -->
+    <path d="M78 212 C96 224 144 224 162 212" fill="none" stroke="#5ff4ea" stroke-width="5"/>
+    <path d="M78 212 C96 224 144 224 162 212" fill="none" stroke-width="1.5"/>
+  </g>
+</svg>

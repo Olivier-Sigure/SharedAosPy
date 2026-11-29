@@ -64,8 +64,23 @@ CODE = ParagraphStyle(
 )
 
 
+#: remplaçants des caractères absents de la police (Noto Sans n'a ni « − » ni « ≤ » ni « → » :
+#: sans eux reportlab les efface, et un score −2,4 s'imprimerait 2,4)
+_FALLBACK = {"−": "-", "≤": "<=", "≥": ">=", "→": "->", "←": "<-", "⚠": "/!\\", "≠": "!=", "×": "x"}
+
+
+def glyphs(text: str, font: str = FONT) -> str:
+    """Remplace les caractères que `font` ne sait pas dessiner (polices TrueType seulement)."""
+    face = getattr(pdfmetrics.getFont(font), "face", None)
+    widths = getattr(face, "charWidths", None)
+    if not widths:
+        return text
+    return "".join(_FALLBACK.get(c, c) if ord(c) not in widths else c for c in text)
+
+
 def inline(text: str) -> str:
     """Markdown en ligne → mini-HTML reportlab."""
+    text = glyphs(text)
     text = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     codes: list[str] = []
 
@@ -154,7 +169,7 @@ def md_to_flowables(md: str, avail: float) -> list:
             while j < len(lines) and not lines[j].strip().startswith("```"):
                 block.append(lines[j])
                 j += 1
-            out.append(Preformatted("\n".join(block), CODE))
+            out.append(Preformatted(glyphs("\n".join(block), MONO), CODE))
             i = j + 1
             continue
         m = re.match(r"^(#{1,6})\s+(.*)$", s)

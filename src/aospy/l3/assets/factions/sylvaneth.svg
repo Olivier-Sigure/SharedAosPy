@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" width="240" height="300">
+  <defs>
+    <radialGradient id="eg" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e8ff9a" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#7dff4a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g stroke="#2b2118" stroke-linejoin="round" stroke-linecap="round">
+    <!-- twig crown behind -->
+    <path d="M70 70 L40 24 M52 44 L30 40 M120 40 L116 8 M116 22 L104 12 M170 70 L204 22 M190 42 L212 40 M88 50 L74 14 M152 50 L168 14" fill="none" stroke="#5a3a22" stroke-width="7"/>
+    <path d="M70 70 L40 24 M52 44 L30 40 M120 40 L116 8 M116 22 L104 12 M170 70 L204 22 M190 42 L212 40 M88 50 L74 14 M152 50 L168 14" fill="none" stroke="#8a5e3a" stroke-width="3"/>
+    <!-- foliage mass -->
+    <path d="M30 120 C10 104 14 70 38 64 C36 40 64 28 82 38 C92 18 126 14 140 30 C158 18 190 28 192 50 C216 54 230 84 214 104 C228 120 224 150 206 156 C200 174 180 174 172 162 L68 162 C60 174 40 174 34 156 C16 150 16 130 30 120 Z" fill="#4f8a2e" stroke-width="5"/>
+    <path d="M34 128 C30 114 44 100 58 106 C60 92 80 88 88 98 L80 160 C62 170 44 168 38 152 C26 146 26 134 34 128 Z" fill="#3a6a20" stroke="none"/>
+    <path d="M206 128 C210 114 196 100 182 106 C180 92 160 88 152 98 L160 160 C178 170 196 168 202 152 C214 146 214 134 206 128 Z" fill="#3a6a20" stroke="none"/>
+    <!-- leaf highlights -->
+    <path d="M54 62 C62 54 74 54 80 60 C72 66 62 66 54 62 Z" fill="#8cc850" stroke-width="2.5"/>
+    <path d="M108 32 C116 26 128 28 132 36 C124 40 114 38 108 32 Z" fill="#8cc850" stroke-width="2.5"/>
+    <path d="M168 52 C176 46 188 48 192 56 C184 60 174 58 168 52 Z" fill="#8cc850" stroke-width="2.5"/>
+    <path d="M26 92 C32 84 44 84 48 90 C40 96 32 96 26 92 Z" fill="#8cc850" stroke-width="2.5"/>
+    <path d="M196 86 C204 80 214 82 218 90 C210 94 200 92 196 86 Z" fill="#8cc850" stroke-width="2.5"/>
+    <!-- amber blossoms -->
+    <circle cx="70" cy="80" r="6" fill="#f0a83a" stroke-width="2.5"/>
+    <circle cx="160" cy="36" r="5" fill="#f0a83a" stroke-width="2.5"/>
+    <circle cx="200" cy="114" r="6" fill="#f0a83a" stroke-width="2.5"/>
+    <circle cx="44" cy="116" r="5" fill="#f0a83a" stroke-width="2.5"/>
+    <!-- body / bark shoulders -->
+    <path d="M24 292 C26 250 50 222 86 212 L154 212 C190 222 214 250 216 292 Z" fill="#7a5232" stroke-width="5"/>
+    <path d="M24 292 C28 262 42 240 62 228 C58 250 60 272 66 292 Z" fill="#5c3c22" stroke="none"/>
+    <path d="M216 292 C212 262 198 240 178 228 C182 250 180 272 174 292 Z" fill="#5c3c22" stroke="none"/>
+    <path d="M100 226 C96 250 104 270 98 292 M140 226 C146 252 136 270 142 292 M120 240 L120 290" fill="none" stroke="#4a2f1a" stroke-width="3"/>
+    <!-- moss on shoulders -->
+    <path d="M40 252 C50 236 66 228 82 226 C78 236 70 240 66 248 C58 246 48 250 40 252 Z" fill="#6aa83a" stroke-width="3"/>
+    <path d="M198 250 C188 236 174 228 158 226 C162 236 170 240 174 248 C182 246 190 248 198 250 Z" fill="#6aa83a" stroke-width="3"/>
+    <!-- glowing heart knot -->
+    <ellipse cx="120" cy="262" rx="18" ry="14" fill="url(#eg)" stroke="none"/>
+    <path d="M112 262 C112 254 128 254 128 262 C128 270 112 270 112 262 Z" fill="#c8ff7a" stroke-width="3"/>
+    <!-- face (long bark face) -->
+    <path d="M70 112 C68 84 92 70 120 70 C148 70 172 84 170 112 C170 150 158 188 136 214 C128 222 112 222 104 214 C82 188 70 150 70 112 Z" fill="#9a6a40" stroke-width="5"/>
+    <path d="M74 126 C78 160 92 192 108 212 C112 216 116 218 120 218 C106 196 92 166 88 128 Z" fill="#7a5232" stroke="none"/>
+    <path d="M166 126 C162 160 148 192 132 212 C128 216 124 218 120 218 C134 196 150 166 152 128 Z" fill="#7a5232" stroke="none"/>
+    <!-- bark grain -->
+    <path d="M96 78 C92 88 96 96 92 104 M146 78 C150 90 144 96 148 104 M120 72 L120 86" fill="none" stroke="#5c3c22" stroke-width="2.5"/>
+    <!-- leafy fringe over brow -->
+    <path d="M70 104 C78 86 98 82 110 92 C118 80 138 80 144 92 C156 84 172 92 172 106 C160 100 150 104 142 100 C132 106 108 106 98 100 C88 104 78 102 70 104 Z" fill="#5f9e34" stroke-width="4"/>
+    <!-- glowing eyes -->
+    <ellipse cx="96" cy="124" rx="24" ry="20" fill="url(#eg)" stroke="none"/>
+    <ellipse cx="144" cy="124" rx="24" ry="20" fill="url(#eg)" stroke="none"/>
+    <path d="M78 122 C84 110 108 112 114 124 C106 136 86 138 78 122 Z" fill="#b8ff5a" stroke-width="4"/>
+    <path d="M126 124 C132 112 156 110 162 122 C154 138 134 136 126 124 Z" fill="#b8ff5a" stroke-width="4"/>
+    <circle cx="97" cy="121" r="4.5" fill="#f6ffe0" stroke="none"/>
+    <circle cx="143" cy="121" r="4.5" fill="#f6ffe0" stroke="none"/>
+    <!-- brow ridges -->
+    <path d="M76 110 C88 104 102 106 114 116" fill="none" stroke-width="6"/>
+    <path d="M126 116 C138 106 152 104 164 110" fill="none" stroke-width="6"/>
+    <!-- knotty nose -->
+    <path d="M114 128 C110 144 106 156 112 162 C118 166 126 164 130 158 C132 150 126 140 124 128" fill="#8a5e36" stroke-width="3.5"/>
+    <circle cx="122" cy="150" r="3" fill="none" stroke="#4a2f1a" stroke-width="2"/>
+    <!-- wide wooden grin -->
+    <path d="M86 170 C100 180 140 180 154 170 C150 192 136 202 120 202 C104 202 90 192 86 170 Z" fill="#2a1a10" stroke-width="4"/>
+    <path d="M94 176 L100 186 L106 178 L112 190 L118 179 L124 190 L130 178 L136 187 L146 176 Z" fill="#e0c890" stroke-width="2.5"/>
+    <path d="M110 200 C114 194 126 194 130 200" fill="#c8ff7a" stroke="none"/>
+    <!-- cheek knots -->
+    <path d="M78 150 C82 146 88 148 88 154" fill="none" stroke="#4a2f1a" stroke-width="2.5"/>
+    <path d="M162 150 C158 146 152 148 152 154" fill="none" stroke="#4a2f1a" stroke-width="2.5"/>
+    <!-- branch arm raised on right with long fingers -->
+    <path d="M176 290 C178 250 190 220 206 196 L222 206 C208 228 198 258 198 290 Z" fill="#7a5232" stroke-width="4.5"/>
+    <path d="M206 196 C204 180 210 168 218 164 C226 162 232 170 230 180 L222 206 Z" fill="#7a5232" stroke-width="4"/>
+    <path d="M214 168 C206 150 196 140 184 136 M220 164 C222 144 218 130 210 120 M226 166 C234 150 236 140 232 128 M230 178 C236 174 236 168 234 160" fill="none" stroke="#2b2118" stroke-width="7"/>
+    <path d="M214 168 C206 150 196 140 184 136 M220 164 C222 144 218 130 210 120 M226 166 C234 150 236 140 232 128 M230 178 C236 174 236 168 234 160" fill="none" stroke="#9a6a40" stroke-width="3"/>
+    <path d="M196 142 C192 134 196 128 202 130 C202 136 200 140 196 142 Z" fill="#8cc850" stroke-width="2"/>
+    <!-- left branch fingers peeking -->
+    <path d="M42 290 C40 260 30 236 18 222" fill="none" stroke="#2b2118" stroke-width="18"/>
+    <path d="M42 290 C40 260 30 236 18 222" fill="none" stroke="#7a5232" stroke-width="11"/>
+    <path d="M18 222 C14 210 16 200 20 194 M18 222 C10 216 8 206 10 198" fill="none" stroke="#2b2118" stroke-width="6"/>
+    <path d="M18 222 C14 210 16 200 20 194 M18 222 C10 216 8 206 10 198" fill="none" stroke="#9a6a40" stroke-width="2.5"/>
+  </g>
+</svg>
