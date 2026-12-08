@@ -1,0 +1,511 @@
+{
+ "overrides": {
+  "18d941fbe792": {
+   "name": "LOYAL SQUIRES",
+   "note": "la cible ennemie ne fait qu'imposer la destination de la charge ; lecture juste (revue contresens, validé par l'utilisateur 2026-11-20)"
+  },
+  "df5667e558be": {
+   "name": "Arcane Seductor",
+   "verdict": "pari",
+   "reliability": 1.75,
+   "power": 1.55,
+   "add_tags": [
+    "aleatoire"
+   ],
+   "remove_tags": [
+    "fiable"
+   ],
+   "note": "jet D6 > niveau de puissance de la cible (~50-67 %) non lu par l'analyseur ; effet d'un seul round (validé par l'utilisateur 2026-11-20)"
+  },
+  "6ca749e31ae3": {
+   "name": "Dark Temptations",
+   "power": 1.8,
+   "note": "choix cornélien d'UN musc : bonus + malus dans la même option (+1 touche ennemie / −1 perforation = contreparties) ; puissance = meilleur musc, contrepartie déduite (validé par l'utilisateur 2026-11-20)"
+  },
+  "d8ebe401b2f8": {
+   "name": "Corpse Candles",
+   "verdict": "correct",
+   "power": 1.3,
+   "reliability": 2.75,
+   "add_tags": [
+    "fiable",
+    "correct"
+   ],
+   "remove_tags": [
+    "aleatoire"
+   ],
+   "note": "+1 lancement compté deux fois par l'analyseur ; l'option « cette unité » est sûre → fiabilisateur de lancement (validé par l'utilisateur 2026-11-20)"
+  },
+  "c5eb3d0ea576": {
+   "name": "Kill-Kill! Scurry-Flee!",
+   "verdict": "bonus",
+   "interaction": 3.0,
+   "add_tags": [
+    "armee"
+   ],
+   "note": "arrive tard (héros ennemi détruit), +2\" à toutes les unités ESHIN : plus fun que fort (validé par l'utilisateur 2026-11-20)"
+  },
+  "39b3da1a34d3": {
+   "name": "COLOSSAL SLAM",
+   "verdict": "correct",
+   "power": 1.75,
+   "reliability": 2.25,
+   "note": "le « −1 PV » lu par l'analyseur est le malus au jet de rampage (cible avec plus de PV), pas un effet ; jet 3+ sauf 2 unités BIG/LITTLE au contact ; texte Wahapedia tronqué après « inflict D3 » (validé par l'utilisateur 2026-11-20)"
+  },
+  "0298694b6be6": {
+   "name": "Immortal Conqueror",
+   "interaction": 1.5,
+   "ease": 2.5,
+   "add_tags": [
+    "bulle-courte",
+    "requiert-objectif"
+   ],
+   "remove_tags": [
+    "une-cible-ennemie"
+   ],
+   "note": "aucune cible ennemie : bulle de 6\" autour d'un objectif/décor en territoire ennemi, à chacune de vos phases des héros ; bon sur un objectif, bof sur un décor (validé par l'utilisateur 2026-11-20)"
+  },
+  "02f9ecc41ee6": {
+   "name": "SIGMAR'S JUSTICE",
+   "verdict": "correct",
+   "power": 1.5,
+   "interaction": 1.5,
+   "note": "marquage restreint au Régiment de Renom : +1 blessure en mêlée contre l'unité marquée, toute la bataille (revue malus, validé par l'utilisateur 2026-11-20)"
+  },
+  "8750e2f1e261": {
+   "name": "BRISTLING ATTITUDE",
+   "verdict": "pari",
+   "power": 1.5,
+   "reliability": 1.75,
+   "add_tags": [
+    "aleatoire"
+   ],
+   "remove_tags": [
+    "fiable"
+   ],
+   "note": "−1 au jet de charge ADVERSE par 3+ sur les dés de rage dépensés (réaction à une charge ennemie à 12\") : débuff, pas malus (validé par l'utilisateur 2026-11-20)"
+  },
+  "f22553bb65fd": {
+   "name": "CLOSE-QUARTERS DRILL",
+   "verdict": "correct",
+   "power": 1.4,
+   "interaction": 3.0,
+   "add_tags": [
+    "armee"
+   ],
+   "note": "vrai malus = contrepartie : tir en mêlée pour toute l'armée, −1 touche au contact (validé par l'utilisateur 2026-11-20)"
+  },
+  "3dd299850653": {
+   "name": "Fire Lofted Shots!",
+   "verdict": "correct",
+   "power": 1.3,
+   "note": "vrai malus = contrepartie : +6\" de portée aux Auralan Bows (non lu, l'analyseur ne gère pas la portée) contre −1 touche (validé par l'utilisateur 2026-11-20)"
+  },
+  "5d1f59c296ac": {
+   "name": "PERFECTION MADE MANIFEST",
+   "power": 2.5,
+   "note": "plan : on prend Sigvald pour aller chercher les petites unités à 1 PV, D3 BM → ~+4 Attaques ; puissance 3,0 → 2,5 car le gain dépend des figurines tuées (validé par l'utilisateur 2026-11-20)"
+  },
+  "8e1ded0def34": {
+   "name": "Battle Damaged (DoT)",
+   "note": "profil dégradé par les dégâts : vraie contrepartie, lecture juste (revue malus lot 2, 2026-11-20)"
+  },
+  "2211e1e1e649": {
+   "name": "Battle Damaged (SG)",
+   "note": "profil dégradé par les dégâts : vraie contrepartie, lecture juste (revue malus lot 2, 2026-11-20)"
+  },
+  "685882079077": {
+   "name": "FOOL'S CAP",
+   "note": "piège : le +1 charge offert à l'ennemi l'oblige à finir sa charge au contact de ce héros, qui le débuffe ; vraie contrepartie, lecture juste (revue malus lot 2, 2026-11-20)"
+  },
+  "54b4afadb99b": {
+   "name": "THE SUMMERKING'S COLOURS",
+   "note": "+10 contrôle tant que les porte-étendards vivent, −5 ensuite : vraie contrepartie, lecture juste (revue malus lot 2, 2026-11-20)"
+  },
+  "a218ba7c722f": {
+   "name": "Shoddy Wing-Like Gizmos",
+   "note": "relance des touches au prix de −1 perforation par relance : vraie contrepartie, lecture juste (revue malus lot 2, 2026-11-20)"
+  },
+  "544b826162ec": {
+   "name": "Fickle Motives",
+   "note": "+1 Attaques en tête aux PV, −3 contrôle derrière : vraie contrepartie, lecture juste (revue malus lot 2, 2026-11-20)"
+  },
+  "57594ed62f67": {
+   "name": "Frenzied Momentum",
+   "note": "+2 course/charge au prix de −1 contrôle : vraie contrepartie, lecture juste (revue malus lot 2, 2026-11-20)"
+  },
+  "5594ff14b23c": {
+   "name": "SCÁTHSCALE",
+   "note": "texte Wahapedia tronqué ; le 2e −1 blessure (8+) est une protection, pas un malus (revue malus lot 2, 2026-11-20)"
+  },
+  "fec756891f03": {
+   "name": "You First, I Insist...",
+   "note": "texte Wahapedia tronqué ; le +1 Dégâts lu « ennemi » est celui de cette unité si l'adversaire refuse le défi (revue malus lot 2, 2026-11-20)"
+  },
+  "e62060e2ce55": {
+   "name": "Merciless Hunters",
+   "power": 1.0,
+   "note": "−1 protection / bonus de sauvegarde ignorés pour l'unité ennemie visée par le tir : débuff, pas malus (revue malus lot 2, 2026-11-20)"
+  },
+  "d45c7ed37fac": {
+   "name": "MAWPITS OF GHUR",
+   "note": "les unités « vulnérables aux Mawpits » sont ennemies : −3 contrôle = débuff (revue malus lot 2, 2026-11-20)"
+  },
+  "6e545bc67a3a": {
+   "name": "Ancient Barrow Curse",
+   "verdict": "correct",
+   "power": 1.5,
+   "add_tags": [
+    "debuff"
+   ],
+   "note": "critique de l'arme → l'unité ennemie est maudite toute la bataille, −1 sauvegarde : débuff durable (revue malus lot 2, 2026-11-20)"
+  },
+  "f1d5e25ba8b8": {
+   "name": "Seething Blight",
+   "note": "cible amie OU ennemie au choix : +1 Attaques sur une amie, anti-soin/anti-retour sur une ennemie (revue malus lot 2, 2026-11-20)"
+  },
+  "e616707d27b5": {
+   "name": "Crest of Horns",
+   "note": "lecture juste : BM à l'ennemi qui a chargé + sauvegarde +1 de cette unité contre ses attaques (revue malus lot 2, 2026-11-20)"
+  },
+  "b1c6d2b04d3a": {
+   "name": "Shock Gauntlets",
+   "verdict": "plan",
+   "power": 2.0,
+   "add_tags": [
+    "critique"
+   ],
+   "note": "critique = D6 touches au lieu d'1 (≈ Crit (2 Hits) renforcé), passif ; revue a-revoir v28, cas isolé jugé sur le texte (2026-11-20)"
+  },
+  "776c6cc40b33": {
+   "name": "LEAD THE SEETHING HORDE",
+   "verdict": "correct",
+   "power": 1.5,
+   "add_tags": [
+    "mobilite"
+   ],
+   "note": "l'unité de remplacement de « Call for Reinforcements » arrive à 13\" du héros, hors combat ; revue a-revoir v28, cas isolé jugé sur le texte (2026-11-20)"
+  },
+  "7b7404c520e5": {
+   "name": "EGOMANIAK",
+   "verdict": "pari",
+   "power": 1.5,
+   "add_tags": [
+    "buff-defensif",
+    "aleatoire"
+   ],
+   "remove_tags": [
+    "fiable"
+   ],
+   "note": "chaque point de dégât du général renvoyé sur une unité amie proche sur 4+ ; revue a-revoir v28, cas isolé jugé sur le texte (2026-11-20)"
+  },
+  "57960c0d76cd": {
+   "name": "DARKFLAME PENDANT",
+   "verdict": "plan",
+   "power": 2.25,
+   "add_tags": [
+    "buff-defensif"
+   ],
+   "note": "Dégâts max 1 pour les armes qui ciblent le porteur : énorme contre les gros profils, passif ; revue a-revoir v28, cas isolé jugé sur le texte (2026-11-20)"
+  },
+  "82070352d9b0": {
+   "name": "Swift As The Wind",
+   "verdict": "plan",
+   "power": 2.25,
+   "add_tags": [
+    "buff-defensif",
+    "anti-tir"
+   ],
+   "note": "seuls les critiques touchent au tir contre cette unité (≈ touche sur 6+), passif ; revue a-revoir v28, cas isolé jugé sur le texte (2026-11-20)"
+  },
+  "3d275a0ec3bf": {
+   "name": "The Eye of Sheerian",
+   "verdict": "pari",
+   "power": 1.5,
+   "reliability": 1.5,
+   "add_tags": [
+    "aleatoire"
+   ],
+   "remove_tags": [
+    "fiable"
+   ],
+   "note": "remplace le jet de priorité du round suivant par un D6 (4+ : vous jouez en premier), 1/bataille ; revue a-revoir v28, cas isolé jugé sur le texte (2026-11-20)"
+  },
+  "5bb128c06321": {
+   "name": "Ravenous Counter-Attack",
+   "verdict": "correct",
+   "power": 1.25,
+   "add_tags": [
+    "debuff"
+   ],
+   "note": "les ennemis au contact ne comptent plus comme ayant chargé (bonus de charge annulés), passif ; revue a-revoir v28, cas isolé jugé sur le texte (2026-11-20)"
+  },
+  "d2fa6fae1503": {
+   "name": "Snow Plough",
+   "verdict": "correct",
+   "power": 1.5,
+   "add_tags": [
+    "mobilite",
+    "charge"
+   ],
+   "note": "peut charger même en combat (charge de 2 ou moins = ne compte pas comme ayant chargé) ; revue a-revoir v28, cas isolé jugé sur le texte (2026-11-20)"
+  },
+  "af5117d7fe06": {
+   "name": "SNOTT, GNOBLAR THIEF",
+   "verdict": "anecdotique",
+   "power": 1.0,
+   "reliability": 1.5,
+   "add_tags": [
+    "debuff",
+    "aleatoire"
+   ],
+   "remove_tags": [
+    "fiable"
+   ],
+   "note": "retire les artefacts d'un héros ennemi sur D6 ≤ numéro du round (≈ 50 % sur la partie) ; jet non lu par l'analyseur, d'où l'override ; puissance = poids validé de strip_enhancement (1,0, 2026-11-21)"
+  },
+  "a8cadb960f14": {
+   "name": "BANNER OF SIGMAR",
+   "verdict": "correct",
+   "power": 1.5,
+   "add_tags": [
+    "controle"
+   ],
+   "note": "objectif collant : l'adversaire ne peut le contrôler sans unité dessus, 1/bataille ; revue a-revoir v28, cas isolé jugé sur le texte (2026-11-20)"
+  },
+  "3aa5bb0f3387": {
+   "name": "BRASS FLESH",
+   "verdict": "plan",
+   "power": 2.0,
+   "add_tags": [
+    "buff-defensif"
+   ],
+   "note": "sauvegarde non modifiée de 5+ toujours réussie (ignore la perforation sur 1/3 des jets), passif ; revue a-revoir v28, cas isolé jugé sur le texte (2026-11-20)"
+  },
+  "880373aca832": {
+   "name": "Voice of Nagash",
+   "verdict": "plan",
+   "power": 2.0,
+   "add_tags": [
+    "debuff",
+    "anti-deathstar"
+   ],
+   "note": "au tour adverse, la cible ne profite plus des aptitudes non-CORE des autres unités ennemies (auras, ordres de héros) : coupe les buffs d'une Death-Star ; revue a-revoir v28, cas isolé jugé sur le texte (2026-11-20)"
+  },
+  "d1c3ddafd28d": {
+   "name": "The Doom of Traitors",
+   "verdict": "correct",
+   "power": 1.5,
+   "add_tags": [
+    "buff-offensif"
+   ],
+   "note": "après une charge, +D3 (2+) Attaques aux griffes contre la cible désignée, qui doit être visée ; revue a-revoir v28, cas isolé jugé sur le texte (2026-11-20)"
+  },
+  "0166e3d8f0ac": {
+   "name": "DARK HUNT",
+   "verdict": "anecdotique",
+   "power": 0.3,
+   "note": "contrainte : l'unité doit charger si elle le peut ; revue a-revoir v28, cas isolé jugé sur le texte (2026-11-20)"
+  },
+  "1b8e06626d08": {
+   "name": "FRENZIED TASKMASTER",
+   "verdict": "anecdotique",
+   "power": 0.75,
+   "note": "« Eruption of Fury » : 3 BM fixes au lieu de D3 par 6 non modifié ; revue a-revoir v28, cas isolé jugé sur le texte (2026-11-20)"
+  },
+  "1b56d9e63bda": {
+   "name": "GRIMNIR'S DEFIANCE",
+   "verdict": "correct",
+   "power": 1.0,
+   "add_tags": [
+    "buff-defensif"
+   ],
+   "remove_tags": [],
+   "note": "immunité aux seuls RAMPAGE ennemis : étroite ; revue a-revoir v29, cas isolé jugé sur le texte (2026-11-21)"
+  },
+  "c308f5c0677c": {
+   "name": "MIND FLARE",
+   "verdict": "plan",
+   "power": 2.0,
+   "add_tags": [
+    "debuff",
+    "anti-deathstar"
+   ],
+   "remove_tags": [],
+   "note": "une unité ennemie au contact du général ne touche que sur 6 non modifié pendant la phase, 1/bataille ; revue a-revoir v29, cas isolé jugé sur le texte (2026-11-21)"
+  },
+  "c8745ac1c355": {
+   "name": "CLOAKED IN SHADOW",
+   "verdict": "plan",
+   "power": 2.0,
+   "add_tags": [
+    "buff-defensif"
+   ],
+   "remove_tags": [],
+   "note": "une seule unité ennemie par phase peut attaquer le général, passif ; revue a-revoir v29, cas isolé jugé sur le texte (2026-11-21)"
+  },
+  "9d5c1bf5bc2a": {
+   "name": "LORD OF THE ARCANE AEGIS",
+   "verdict": "correct",
+   "power": 1.75,
+   "add_tags": [
+    "buff-defensif"
+   ],
+   "remove_tags": [],
+   "note": "sauvegarde non modifiée de 4+ toujours réussie contre le type d'unité choisi au déploiement ; revue a-revoir v29, cas isolé jugé sur le texte (2026-11-21)"
+  },
+  "4e7744bf8be1": {
+   "name": "Monster Grapple",
+   "verdict": "pari",
+   "power": 1.5,
+   "add_tags": [
+    "debuff",
+    "aleatoire"
+   ],
+   "remove_tags": [
+    "fiable"
+   ],
+   "note": "3+ : Attaques d'une arme (Compagnon d'abord) d'un MONSTRE ennemi divisées par 2 ; revue a-revoir v29, cas isolé jugé sur le texte (2026-11-21)",
+   "reliability": 2.0
+  },
+  "fa38b3b74958": {
+   "name": "Delightful Defeatism",
+   "verdict": "correct",
+   "power": 1.0,
+   "add_tags": [
+    "debuff"
+   ],
+   "remove_tags": [],
+   "note": "un ennemi à 18\" fait 3 jets de ralliement de moins ; revue a-revoir v29, cas isolé jugé sur le texte (2026-11-21)"
+  },
+  "fae2d18931c0": {
+   "name": "Champions of the Gilded Throne",
+   "verdict": "correct",
+   "power": 1.5,
+   "add_tags": [
+    "combat-supplementaire"
+   ],
+   "remove_tags": [],
+   "note": "deux unités activées d'un coup au combat (démon + sybarite) : tempo ; revue a-revoir v29, cas isolé jugé sur le texte (2026-11-21)"
+  },
+  "0fbba6af56f2": {
+   "name": "Split Again",
+   "verdict": "correct",
+   "power": 1.5,
+   "add_tags": [
+    "resurrection"
+   ],
+   "remove_tags": [],
+   "note": "3+ par Blue Horror tué : une figurine Brimstone revient ; revue a-revoir v29, cas isolé jugé sur le texte (2026-11-21)"
+  },
+  "d20554cec42b": {
+   "name": "THRALL DRAIN",
+   "verdict": "correct",
+   "power": 1.5,
+   "add_tags": [
+    "soin"
+   ],
+   "remove_tags": [],
+   "note": "sacrifie D3 figurines amies pour soigner entièrement le lanceur ; revue a-revoir v29, cas isolé jugé sur le texte (2026-11-21)"
+  },
+  "27490341d651": {
+   "name": "'BREAK THEM, ONE AND ALL...'",
+   "verdict": "correct",
+   "power": 1.0,
+   "add_tags": [],
+   "remove_tags": [],
+   "note": "'Power Through' utilisable par autant d'unités ZIGGURAT STAMPEDE qu'on veut chaque tour ; revue a-revoir v29, cas isolé jugé sur le texte (2026-11-21)"
+  },
+  "8de74f7e4d68": {
+   "name": "TALES OF HORROR",
+   "verdict": "correct",
+   "power": 1.0,
+   "add_tags": [
+    "debuff"
+   ],
+   "remove_tags": [],
+   "note": "renforts adverses de la cible réduits de moitié pour la bataille, 1/bataille ; revue a-revoir v29, cas isolé jugé sur le texte (2026-11-21)"
+  },
+  "b9eaf51481a0": {
+   "name": "SHIELD BASH",
+   "verdict": "pari",
+   "power": 1.5,
+   "add_tags": [
+    "debuff",
+    "aleatoire"
+   ],
+   "remove_tags": [
+    "fiable"
+   ],
+   "note": "3+ : la cible au contact du général doit faire une retraite ; revue a-revoir v29, cas isolé jugé sur le texte (2026-11-21)",
+   "reliability": 2.0
+  },
+  "e62733f10039": {
+   "name": "FIENDS OF THE WILDS",
+   "verdict": "anecdotique",
+   "power": 0.75,
+   "add_tags": [
+    "charge"
+   ],
+   "remove_tags": [],
+   "note": "un dé de charge passe à 4 (gain moyen +0,5) ; revue a-revoir v29, cas isolé jugé sur le texte (2026-11-21)"
+  },
+  "4745661fbba5": {
+   "name": "FILTH-LADEN DAEMONIC BLOOMS",
+   "verdict": "anecdotique",
+   "power": 0.5,
+   "add_tags": [
+    "mobilite"
+   ],
+   "remove_tags": [],
+   "note": "jet de course fixé à 4 ; revue a-revoir v29, cas isolé jugé sur le texte (2026-11-21)"
+  },
+  "72cd571b4c55": {
+   "name": "AQSHIAN ORDER OF MERIT",
+   "verdict": "anecdotique",
+   "power": 0.5,
+   "add_tags": [
+    "debuff"
+   ],
+   "remove_tags": [],
+   "note": "annule les BM supplémentaires de l'« Eruption of Fury » adverse ; revue a-revoir v29, cas isolé jugé sur le texte (2026-11-21)"
+  },
+  "b27a93623673": {
+   "name": "DOMINION HEXES",
+   "verdict": "anecdotique",
+   "power": 0.75,
+   "add_tags": [],
+   "remove_tags": [],
+   "note": "PV doublés pour le seul 'Power Through' ; revue a-revoir v29, cas isolé jugé sur le texte (2026-11-21)"
+  },
+  "b98e20801529": {
+   "name": "Wild Form",
+   "verdict": "correct",
+   "power": 1.0,
+   "add_tags": [
+    "buff-defensif"
+   ],
+   "note": "la manifestation n'est jamais bannie : 6 dégâts sans protection à la place ; revue a-revoir v30, cas isolé jugé sur le texte (2026-11-21)"
+  },
+  "86645b953e41": {
+   "name": "Wild Form",
+   "verdict": "correct",
+   "power": 1.0,
+   "add_tags": [
+    "buff-defensif"
+   ],
+   "note": "la manifestation n'est jamais bannie : 6 dégâts sans protection à la place ; revue a-revoir v30, cas isolé jugé sur le texte (2026-11-21)"
+  },
+  "f4d0ed69ef7a": {
+   "name": "WHAT'S YOURS IS MINE",
+   "reliability": 1.0,
+   "add_tags": [
+    "aleatoire"
+   ],
+   "remove_tags": [
+    "fiable"
+   ],
+   "note": "jet de 6+ (+1 par unité du régiment au contact) non lu par l'analyseur ; revue v31 (2026-11-21)"
+  }
+ }
+}
